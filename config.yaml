@@ -1,0 +1,42 @@
+# Single source of truth for every parameter of the project.
+# Each value is tagged:
+#   [SOURCED]  taken from the proposal or a cited paper
+#   [CHOICE]   a methodological choice, needs the author's approval
+#   [TODO]     must be set at the step indicated, no default on purpose
+
+project:
+  seed: 42                      # [CHOICE] arbitrary but fixed, for reproducibility
+
+data:
+  start_date: "2010-01-01"      # [SOURCED] proposal: daily data 2010-2026
+  end_date: "2026-10-30"        # [CHOICE] last full trading day before the freeze, confirm at step 1
+  countries: [CH, DE, SE, US]   # [SOURCED] proposal; literature: Nenova (2003), Schultz and Shive (2010)
+  source_prices: yahoo_finance  # [SOURCED] proposal
+  raw_dir: data/raw
+  clean_dir: data/clean
+  pairs_file: data/dual_class_pairs.csv    # [SOURCED] 19 pairs verified on company, SEC and Nasdaq documents
+  indices: ["^SSMI", "^GDAXI", "^OMX", "^GSPC"]   # [SOURCED] passive market benchmarks used in the earlier exploration
+  excluded_pairs:                          # [SOURCED] excluded after verification, declared in the report
+    - {company: Roche, reason: "ROG exchanged for ROP in March 2026, no history on Yahoo"}
+    - {company: BMW, reason: "preferred shares converted into ordinary shares on 30 June 2026"}
+
+split:
+  development_end: "2019-12-31" # [CHOICE] proposal: development 2010-2019
+  test_start: "2020-01-01"      # [CHOICE] proposal: untouched test 2020-2026
+  embargo_days: 20              # derived: equal to the longest label horizon, avoids overlap leakage
+
+labels:
+  horizons_days: [5, 10, 20]    # [SOURCED] approved by the author, motivated by Gatev et al. (2006) and Schultz and Shive (2010)
+
+benchmark_gatev:
+  formation_months: 12          # [SOURCED] Gatev, Goetzmann and Rouwenhorst (2006)
+  trading_months: 6             # [SOURCED] same
+  n_pairs: 20                   # [SOURCED] same (top 20 pairs by minimum distance)
+  entry_threshold_std: 2.0      # [SOURCED] same (two historical standard deviations)
+
+costs:
+  bps_grid: null                # [TODO] step 6: anchor the central level on Do and Faff (2012), report a grid, never a single number
+
+models:
+  list: [logistic_regression, decision_tree, xgboost, neural_network, gaussian_process]  # [SOURCED] proposal
+  hyperparameters: null         # [TODO] step 5: each value justified before use

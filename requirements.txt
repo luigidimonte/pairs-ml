@@ -1,0 +1,13 @@
+# Versions are pinned after the first successful run: `pip freeze` output replaces this list.
+numpy
+pandas
+scipy
+scikit-learn
+xgboost
+statsmodels
+yfinance
+pyyaml
+openpyxl
+matplotlib
+jupyter
+ipykernel
