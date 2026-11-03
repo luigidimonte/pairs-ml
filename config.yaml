@@ -47,3 +47,27 @@ cleaning:
   volume_for_indices: false             # [CHOICE] approved: index volume is not meaningful
   review_flag_abs_return: 0.20          # [CHOICE] threshold used only to FLAG days for manual review, nothing is changed
   calendar_alignment: null              # [TODO] step 2: rule for aligning the four market calendars
+  known_issues_to_verify:               # [TODO] must be checked on an independent source before submission
+    - {ticker: "SSAB-B.ST", date: "2025-07-29", close: 42.00, evidence: "isolated -27% then +37% next day, sister class SSAB-A unchanged, normal volume", status: "not verified, data left unchanged"}
+
+universe:
+  pairs_within_country_only: true        # [CHOICE] approved: same currency, trading hours and calendar as the dual-class pairs
+  # index_per_country below is SUPERSEDED (pending approval) by `screen`: no manual file downloads, all equities of the main exchange
+  screen:                                # [CHOICE, pending approval] Yahoo screener, current listings of each country's main exchange
+    CH: {region: ch, exchanges: [EBS]}   # SIX Swiss Exchange
+    DE: {region: de, exchanges: [GER]}   # Xetra
+    SE: {region: se, exchanges: [STO]}   # Nasdaq Stockholm
+    US: {region: us, exchanges: [NMS, NYQ]}   # Nasdaq and NYSE
+  size_filter: {drop_bottom_fraction: 0.10, by: market_cap_within_country, missing_market_cap: exclude}   # [CHOICE, approved] Do and Faff (2012) exclude the bottom size decile; tickers without market cap excluded
+  foreign_listings_on_exchange: kept   # [CHOICE, approved] universe is per exchange, so foreign companies cross-listed (e.g. on Xetra) are included: declared limitation
+  index_per_country:                     # [CHOICE] broad index per country; each must contain that country's dual-class pairs, checked at build time
+    CH: "SPI"                            # file: iShares Core SPI ETF (CH) holdings, to confirm
+    DE: "DAX + MDAX"                     # files: iShares Core DAX and iShares MDAX holdings, SDAX added only if pairs are missing
+    SE: "OMX Stockholm Benchmark"        # file: Nasdaq index document (Aug 2026), same rule already used for the Swedish pairs
+    US: "Russell 3000"                   # file: iShares Russell 3000 ETF holdings, to confirm it contains all 6 US pairs
+  universe_dir: data/universe            # downloaded constituent files, git-ignored copy not needed: small, keep for traceability
+  liquidity_filter:                      # [CHOICE] approved; Gatev et al. (2006) data-completeness rule, Fil (2020) liquidity decile
+    complete_data_in_formation_window: true
+    drop_bottom_decile_by: median_dollar_volume_in_formation_window
+  constituents_source: "current constituents (index provider or index-fund holdings files)"
+  survivorship_bias: "declared limitation: delisted and ex-constituent stocks are missing; author preferred not to use Bloomberg/Datastream/WRDS. Optional extension: one country with historical constituents to measure the effect"

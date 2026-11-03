@@ -1,0 +1,49 @@
+{
+  "snapshot_utc": "2026-11-03T15:27:00+00:00",
+  "yfinance_version": "1.3.0",
+  "screen_file": "screen_20261103.csv",
+  "n_requested": 4963,
+  "n_without_any_data": 17,
+  "tickers_without_data": [
+    "0S1.DE",
+    "19X.DE",
+    "3A9.DE",
+    "41O.DE",
+    "5GD.DE",
+    "CBZ",
+    "F3M.DE",
+    "ISSC",
+    "IV1.DE",
+    "KVUE",
+    "LMGAB.ST",
+    "LXP",
+    "MGPI",
+    "OPAY",
+    "RAMP",
+    "RZ2.DE",
+    "WEA.DE"
+  ],
+  "files": {
+    "universe_close_20261103.csv.gz": {
+      "shape": [
+        4347,
+        4946
+      ],
+      "sha256": "dd849dd5ae9537e62e8620a678f25caf2c7b627bc95193c6d9a156f47e0a594c"
+    },
+    "universe_adj_close_20261103.csv.gz": {
+      "shape": [
+        4347,
+        4946
+      ],
+      "sha256": "6f1a9cb71a0bc9c869d1af14a1c3f336c7e68e404baefbccf6dbc24826f74e7a"
+    },
+    "universe_volume_20261103.csv.gz": {
+      "shape": [
+        4347,
+        4946
+      ],
+      "sha256": "127d0d7f7f8c57b04a201f0007fd9577696361ea456b8b32c592ed2e5ffdad30"
+    }
+  }
+}

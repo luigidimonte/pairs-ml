@@ -6,3 +6,7 @@ data/clean/*
 __pycache__/
 .ipynb_checkpoints/
 .env
+data/universe/batches/
+data/universe/universe_close_*.csv.gz
+data/universe/universe_adj_close_*.csv.gz
+data/universe/universe_volume_*.csv.gz
