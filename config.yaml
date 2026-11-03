@@ -40,3 +40,10 @@ costs:
 models:
   list: [logistic_regression, decision_tree, xgboost, neural_network, gaussian_process]  # [SOURCED] proposal
   hyperparameters: null         # [TODO] step 5: each value justified before use
+
+cleaning:
+  alphabet_class_c_start: "2014-04-03"  # [SOURCED] CNN Money, 3 Apr 2014: class C (GOOG) began trading that day; GOOG is masked before it
+  returns_from: adj_close               # [SOURCED] Gatev et al. (2006) use total-return series including dividends
+  volume_for_indices: false             # [CHOICE] approved: index volume is not meaningful
+  review_flag_abs_return: 0.20          # [CHOICE] threshold used only to FLAG days for manual review, nothing is changed
+  calendar_alignment: null              # [TODO] step 2: rule for aligning the four market calendars

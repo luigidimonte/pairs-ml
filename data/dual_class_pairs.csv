@@ -1,6 +1,6 @@
 country,company,ticker_A,ticker_B,ratio,a_has_higher_voting,source_url,note
 CH,Lindt,LISN.SW,LISP.SW,10,True,https://link.springer.com/chapter/10.1007/978-3-031-23194-0_9,"listing: Springer 2023; ratio from company documents (link to add)"
-CH,Swatch,UHR.SW,UHRN.SW,5,False,https://link.springer.com/chapter/10.1007/978-3-031-23194-0_9,"listing: Springer 2023; ratio from company documents (link to add); ticker order to confirm"
+CH,Swatch,UHR.SW,UHRN.SW,5,False,https://link.springer.com/chapter/10.1007/978-3-031-23194-0_9,"listing: Springer 2023; ratio from company documents (link to add)"
 CH,Schindler,SCHN.SW,SCHP.SW,1,True,https://link.springer.com/chapter/10.1007/978-3-031-23194-0_9,"listing: Springer 2023; ratio from company documents (link to add)"
 DE,Volkswagen,VOW.DE,VOW3.DE,1,True,https://annualreport2025.volkswagen-group.com/group-management-report/shares-and-bonds/share-key-figures.html,"ordinary vs preferred"
 DE,Henkel,HEN.DE,HEN3.DE,1,True,https://www.henkel.com/investors-and-analysts/shares,"ordinary vs preferred"
