@@ -46,7 +46,10 @@ cleaning:
   returns_from: adj_close               # [SOURCED] Gatev et al. (2006) use total-return series including dividends
   volume_for_indices: false             # [CHOICE] approved: index volume is not meaningful
   review_flag_abs_return: 0.20          # [CHOICE] threshold used only to FLAG days for manual review, nothing is changed
-  calendar_alignment: null              # [TODO] step 2: rule for aligning the four market calendars
+  calendar_alignment:                   # [CHOICE, approved] country calendar = dates with price for at least min_active_share of the listed tickers; no gap filling
+    rule: country_calendar_min_active_share
+    min_active_share: 0.5
+    robustness_shares: [0.3, 0.7]       # to be run in step 7
   known_issues_to_verify:               # [TODO] must be checked on an independent source before submission
     - {ticker: "SSAB-B.ST", date: "2025-07-29", close: 42.00, evidence: "isolated -27% then +37% next day, sister class SSAB-A unchanged, normal volume", status: "not verified, data left unchanged"}
 
