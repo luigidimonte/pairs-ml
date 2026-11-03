@@ -33,6 +33,13 @@ benchmark_gatev:
   trading_months: 6             # [SOURCED] same
   n_pairs: 20                   # [SOURCED] same (top 20 pairs by minimum distance)
   entry_threshold_std: 2.0      # [SOURCED] same (two historical standard deviations)
+  start_frequency: monthly_overlapping   # [SOURCED+approved] GGR start a new portfolio every month (6 overlapping)
+  entry_timing: next_day_close           # [CHOICE, approved] open one day after the signal (Do and Faff 2010)
+  selection: top_n_per_country           # [CHOICE, approved] 20 best pairs in each country
+  require_still_diverged: true           # [CHOICE, flagged] next-day entry only if the spread has not already crossed zero
+  missing_price_in_trading: carry_flat   # [CHOICE, flagged] a missing trading day counts as zero return, the move shows on the next available day
+  exit_rule: spread_crosses_zero         # [SOURCED] GGR: close when prices cross; open positions closed on the last trading day
+  reopening_allowed: true                # [SOURCED] GGR: a pair can reopen after closing
 
 costs:
   bps_grid: null                # [TODO] step 6: anchor the central level on Do and Faff (2012), report a grid, never a single number
@@ -72,5 +79,14 @@ universe:
   liquidity_filter:                      # [CHOICE] approved; Gatev et al. (2006) data-completeness rule, Fil (2020) liquidity decile
     complete_data_in_formation_window: true
     drop_bottom_decile_by: median_dollar_volume_in_formation_window
+    drop_bottom_fraction: 0.10           # the decile, as a fraction
+  name_exclude:                          # [CHOICE, approved] closed-end funds, ETFs and preferred shares are not operating-company stocks
+    name_regex: "fund|etf|municipal|income trust|dividend trust|physical"   # case-insensitive, on longName/shortName
+    symbol_regex: "PREF"                 # Swedish preferred share tickers
+    excluded_list_file: results/universe_excluded_by_name.csv
+  returns_error_rule:                    # [CHOICE, approved] a ticker with a daily return above max_up or below max_down in a window does not take part in that window
+    max_up: 1.0
+    max_down: -0.5
+    applies_to: formation_window         # primary (point in time); the strict variant also drops pairs breaching in the trading window (look-ahead, reported separately)
   constituents_source: "current constituents (index provider or index-fund holdings files)"
   survivorship_bias: "declared limitation: delisted and ex-constituent stocks are missing; author preferred not to use Bloomberg/Datastream/WRDS. Optional extension: one country with historical constituents to measure the effect"

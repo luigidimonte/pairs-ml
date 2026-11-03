@@ -50,6 +50,16 @@ def main():
     (ROOT / "results").mkdir(exist_ok=True)
 
     meta = pd.read_csv(folder / "universe_size_filtered.csv")
+    ex = cfg["universe"]["name_exclude"]
+    name = meta["longName"].fillna(meta["shortName"]).fillna("")
+    drop = name.str.contains(ex["name_regex"], case=False, regex=True) | meta["symbol"].str.contains(ex["symbol_regex"], regex=True)
+    pair_tickers = set(pd.read_csv(ROOT / cfg["data"]["pairs_file"])[["ticker_A", "ticker_B"]].to_numpy().ravel())
+    clash = sorted(set(meta.loc[drop, "symbol"]) & pair_tickers)
+    if clash:
+        raise SystemExit(f"Name rule would exclude dual-class pair tickers: {clash}")
+    meta.loc[drop, ["symbol", "country", "longName"]].to_csv(ROOT / ex["excluded_list_file"], index=False)
+    print(f"Excluded by name rule: {int(drop.sum())} -> {meta.loc[drop].groupby('country').size().to_dict()}")
+    meta = meta.loc[~drop]
     country_of = dict(zip(meta.symbol, meta.country))
     close = pd.read_csv(latest(folder, "universe_close_*.csv.gz"), index_col=0, parse_dates=True)
     adj = pd.read_csv(latest(folder, "universe_adj_close_*.csv.gz"), index_col=0, parse_dates=True)
