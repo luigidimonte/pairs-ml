@@ -25,26 +25,47 @@ def load_country(country, folder):
     return ret, close, vol
 
 
-def select_pairs(ret_f, close_f, vol_f, n_pairs, liquidity_cut, max_up, max_down):
-    """Return list of (ticker_a, ticker_b, ssd) and the normalised index of the eligible tickers."""
+def eligible_and_index(ret_f, close_f, vol_f, liquidity_cut, max_up, max_down):
+    """Tickers allowed into a formation window and their normalised total-return index (starts at 1).
+    Rules: a price on every day, no daily return error (above max_up or below max_down),
+    median dollar volume above the least liquid fraction `liquidity_cut`."""
     complete = close_f.notna().all(axis=0) & ~((ret_f > max_up) | (ret_f < max_down)).any(axis=0)
     cols = complete.index[complete]
     dollar = (close_f[cols] * vol_f[cols]).median(axis=0)
     cols = dollar.index[dollar > dollar.quantile(liquidity_cut)]
     if len(cols) < 2:
-        return [], None
+        return cols, None
     r = ret_f[cols].iloc[1:].fillna(0.0)
     idx = pd.concat([pd.DataFrame(1.0, index=[ret_f.index[0]], columns=cols), (1 + r).cumprod()])
+    return cols, idx
+
+
+def ssd_matrix(idx):
     x = idx.to_numpy()
     sq = (x ** 2).sum(axis=0)
-    ssd = sq[:, None] + sq[None, :] - 2 * x.T @ x
+    return sq[:, None] + sq[None, :] - 2 * x.T @ x
+
+
+def top_pairs(ssd, cols, n_pairs, mask=None):
+    """Best n_pairs (smallest SSD) among i<j; `mask` (bool matrix) restricts the allowed pairs."""
     iu = np.triu_indices(len(cols), k=1)
     vals = ssd[iu]
-    k = min(n_pairs, len(vals))
+    if mask is not None:
+        vals = np.where(mask[iu], vals, np.inf)
+    k = min(n_pairs, int(np.isfinite(vals).sum()))
+    if k == 0:
+        return []
     top = np.argpartition(vals, k - 1)[:k]
     top = top[np.argsort(vals[top])]
-    pairs = [(cols[iu[0][i]], cols[iu[1][i]], float(vals[i])) for i in top]
-    return pairs, idx
+    return [(cols[iu[0][i]], cols[iu[1][i]], float(vals[i])) for i in top]
+
+
+def select_pairs(ret_f, close_f, vol_f, n_pairs, liquidity_cut, max_up, max_down):
+    """Return list of (ticker_a, ticker_b, ssd) and the normalised index of the eligible tickers."""
+    cols, idx = eligible_and_index(ret_f, close_f, vol_f, liquidity_cut, max_up, max_down)
+    if idx is None:
+        return [], None
+    return top_pairs(ssd_matrix(idx), cols, n_pairs), idx
 
 
 def trade_pair(d, ia, ib, sigma, thr, still_diverged):

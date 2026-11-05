@@ -41,6 +41,16 @@ benchmark_gatev:
   exit_rule: spread_crosses_zero         # [SOURCED] GGR: close when prices cross; open positions closed on the last trading day
   reopening_allowed: true                # [SOURCED] GGR: a pair can reopen after closing
 
+pca_kmeans:                              # step 4 (all values [CHOICE, approved] unless stated)
+  features: standardised_daily_returns_in_formation_window   # each stock: returns demeaned and divided by its std, so distances reflect co-movement
+  variance_share: 0.70                   # PCA keeps the smallest number of components explaining 70% of the variance, per window
+  n_clusters_grid: [5, 10, 15, 20, 30]   # k-means; k with the highest silhouette in each window, formation data only
+  kmeans_n_init: 10
+  silhouette_sample_size: 2000           # computational: silhouette on a seeded random sample when a window has more stocks
+  pair_ranking: ssd_within_cluster       # same distance as GGR, but only pairs in the same cluster are candidates
+  recovery_rule: same_cluster_and_in_top_n   # a dual-class pair is recovered in a window if both tickers share a cluster and the pair is among the n_pairs best of the country
+  extra_dual_class: report_separately    # same-company A/B pairs outside the 19 are listed as "probable", never counted as errors or as truth
+
 costs:
   bps_grid: null                # [TODO] step 6: anchor the central level on Do and Faff (2012), report a grid, never a single number
 
