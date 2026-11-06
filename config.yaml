@@ -51,6 +51,39 @@ pca_kmeans:                              # step 4 (all values [CHOICE, approved]
   recovery_rule: same_cluster_and_in_top_n   # a dual-class pair is recovered in a window if both tickers share a cluster and the pair is among the n_pairs best of the country
   extra_dual_class: report_separately    # same-company A/B pairs outside the 19 are listed as "probable", never counted as errors or as truth
 
+ml:                                      # step 5 (all [CHOICE, approved] unless stated)
+  observation: ggr_signal_days_of_pca_kmeans_pairs   # every day on which the spread of a selected pair is beyond entry_threshold_std formation std
+  label: gross_pnl_positive              # 1 if the GGR-style trade (open next day, close at convergence or after at most h days) ends with gross P&L > 0
+  features:                              # all computed with data up to the signal day only; legs are oriented by the spread (rich leg = the more expensive one), because the order of tickers within a pair is arbitrary
+    - abs_z                              # |spread| in formation std
+    - dspread_1d                         # change of the spread over 1, 5, 10 days, in formation std
+    - dspread_5d
+    - dspread_10d
+    - spread_vol_20d                     # std of daily spread changes over the last 20 days, in formation std
+    - ret_rich_5d                        # return of the rich leg over 5 and 20 days
+    - ret_rich_20d
+    - ret_cheap_5d                       # return of the cheap leg over 5 and 20 days
+    - ret_cheap_20d
+    - corr_formation                     # correlation of the two legs' daily returns in the formation window
+    - ssd_formation                      # GGR distance of the pair in the formation window
+    - crossings_formation                # times the spread crossed zero in the formation window (Do and Faff 2010)
+    - days_in_trading                    # trading days since the trading window began
+    - country_CH
+    - country_DE
+    - country_SE
+    - country_US
+  first_validation_year: 2013            # walk-forward: validate on 2013..2019, train on all earlier dev years (2011-2012 are the first with trades)
+  embargo_calendar_days: 28              # derived: 20 trading days (longest horizon), expressed in calendar days; a training label must end this long before validation starts
+  selection_metric: log_loss             # hyperparameters chosen by mean out-of-fold log loss (proper scoring rule, sensitive to calibration at the 50% threshold)
+  decision_threshold: 0.5                # sensitivity at 0.4 and 0.6 reported in step 6
+  gp_train_sample: 3000                  # Gaussian process fitted on a seeded random sample of training rows (full sample is computationally infeasible)
+  grids:
+    logistic: {C: [0.01, 0.1, 1, 10]}
+    tree: {max_depth: [3, 5, 8], min_samples_leaf: 100}
+    xgboost: {max_depth: [2, 4], learning_rate: [0.05, 0.1], n_estimators: 200}
+    neural_net: {hidden_layers: [[16], [32], [16, 16], [32, 32]], alpha: 0.01, max_iter: 200}
+    gaussian_process: {kernel: "1.0 * RBF(1.0)"}
+
 costs:
   bps_grid: null                # [TODO] step 6: anchor the central level on Do and Faff (2012), report a grid, never a single number
 

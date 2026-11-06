@@ -11,3 +11,5 @@ data/universe/universe_close_*.csv.gz
 data/universe/universe_adj_close_*.csv.gz
 data/universe/universe_volume_*.csv.gz
 results/pca_parts/cache/
+data/ml_dataset.csv.gz
+results/ml_cache/

@@ -1,0 +1,68 @@
+{
+  "gaussian_process|5": {
+    "kernel": "1.0 * RBF(1.0)"
+  },
+  "gaussian_process|10": {
+    "kernel": "1.0 * RBF(1.0)"
+  },
+  "gaussian_process|20": {
+    "kernel": "1.0 * RBF(1.0)"
+  },
+  "logistic|5": {
+    "C": 0.01
+  },
+  "logistic|10": {
+    "C": 0.01
+  },
+  "logistic|20": {
+    "C": 0.01
+  },
+  "neural_net|5": {
+    "hidden_layers": [
+      16
+    ],
+    "alpha": 0.01,
+    "max_iter": 200
+  },
+  "neural_net|10": {
+    "hidden_layers": [
+      16
+    ],
+    "alpha": 0.01,
+    "max_iter": 200
+  },
+  "neural_net|20": {
+    "hidden_layers": [
+      16
+    ],
+    "alpha": 0.01,
+    "max_iter": 200
+  },
+  "tree|5": {
+    "max_depth": 3,
+    "min_samples_leaf": 100
+  },
+  "tree|10": {
+    "max_depth": 3,
+    "min_samples_leaf": 100
+  },
+  "tree|20": {
+    "max_depth": 3,
+    "min_samples_leaf": 100
+  },
+  "xgboost|5": {
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "n_estimators": 200
+  },
+  "xgboost|10": {
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "n_estimators": 200
+  },
+  "xgboost|20": {
+    "max_depth": 2,
+    "learning_rate": 0.05,
+    "n_estimators": 200
+  }
+}

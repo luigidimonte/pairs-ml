@@ -177,6 +177,7 @@ def summarise(cfg, res, parts):
                                                  selected_pca_kmeans=("in_pca_top", "mean"),
                                                  selected_ggr=("in_ggr_top", "mean")).reset_index()
     table.to_csv(res / "pca_recovery_by_pair.csv", index=False)
+    sel.to_csv(res / "pca_selected_pairs.csv", index=False)   # all selected pairs, both methods, used by step 5
     comp = sel.groupby(["country", "method", "kind"]).size().unstack(fill_value=0)
     comp.to_csv(res / "pca_selected_composition.csv")
     prob = sel[sel.kind == "probable_dual_class"].groupby(["country", "ticker_a", "ticker_b"]).size()
