@@ -44,7 +44,7 @@ benchmark_gatev:
 pca_kmeans:                              # step 4 (all values [CHOICE, approved] unless stated)
   features: standardised_daily_returns_in_formation_window   # each stock: returns demeaned and divided by its std, so distances reflect co-movement
   variance_share: 0.70                   # PCA keeps the smallest number of components explaining 70% of the variance, per window
-  n_clusters_grid: [5, 10, 15, 20, 30]   # k-means; k with the highest silhouette in each window, formation data only
+  n_clusters_grid: [5, 10, 15, 20, 30, 50, 80]   # [approved, widened from 5-30 because k hit the top of the old grid] k with the highest silhouette in each window, formation data only
   kmeans_n_init: 10
   silhouette_sample_size: 2000           # computational: silhouette on a seeded random sample when a window has more stocks
   pair_ranking: ssd_within_cluster       # same distance as GGR, but only pairs in the same cluster are candidates

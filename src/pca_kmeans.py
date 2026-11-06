@@ -8,6 +8,8 @@ Per country and monthly start (same windows as the GGR benchmark, src/gatev.py):
   only inside a cluster -> best 20 traded with the GGR rules, gross of costs.
 Every country is saved when finished: if the run stops, run it again and finished countries are skipped.
 """
+import hashlib
+import json
 import re
 import sys
 
@@ -84,7 +86,9 @@ def run_country(country, cfg, folder, truth, names, cache_dir):
         same = labels[:, None] == labels[None, :]
         pca_pairs = top_pairs(ssd, cols, b["n_pairs"], mask=same)
         ggr_pairs = top_pairs(ssd, cols, b["n_pairs"])
-        w_diag.append((country, start.date(), len(cols), n_comp, k, sil))
+        share = np.bincount(labels) / len(labels)
+        chance = float((share ** 2).sum())      # probability that two random stocks share a cluster
+        w_diag.append((country, start.date(), len(cols), n_comp, k, sil, chance))
         pos = {c: i for i, c in enumerate(cols)}
         pca_set = {frozenset(x[:2]) for x in pca_pairs}
         ggr_set = {frozenset(x[:2]) for x in ggr_pairs}
@@ -129,7 +133,8 @@ def main():
     set_seed(cfg["project"]["seed"])
     folder = ROOT / cfg["data"]["clean_dir"]
     res = ROOT / "results"
-    parts = res / "pca_parts"
+    tag = hashlib.sha1(json.dumps(cfg["pca_kmeans"], sort_keys=True, default=str).encode()).hexdigest()[:8]
+    parts = res / "pca_parts" / tag      # a new folder whenever the settings change, so old runs are never mixed in
     parts.mkdir(parents=True, exist_ok=True)
     cache_dir = parts / "cache"
     cache_dir.mkdir(exist_ok=True)
@@ -151,7 +156,7 @@ def main():
         pd.DataFrame(sel, columns=["country", "formation_start", "method", "rank", "ticker_a", "ticker_b", "ssd",
                                    "kind"]).to_csv(parts / f"{country}_selected.csv", index=False)
         pd.DataFrame(diag, columns=["country", "formation_start", "n_eligible", "n_components", "k",
-                                    "silhouette"]).to_csv(parts / f"{country}_clusters.csv", index=False)
+                                    "silhouette", "chance_same_cluster"]).to_csv(parts / f"{country}_clusters.csv", index=False)
         pd.DataFrame(rec, columns=["country", "formation_start", "ticker_a", "ticker_b", "same_cluster",
                                    "in_pca_top", "in_ggr_top"]).to_csv(parts / f"{country}_recovery.csv", index=False)
     summarise(cfg, res, parts)
@@ -165,8 +170,10 @@ def summarise(cfg, res, parts):
     rd = lambda n: pd.concat([pd.read_csv(parts / f"{c}_{n}.csv") for c in countries], ignore_index=True)
     rec, sel, clu = rd("recovery"), rd("selected"), rd("clusters")
     rec["pair"] = [" / ".join(sorted(x)) for x in zip(rec.ticker_a, rec.ticker_b)]   # same label whatever the column order
+    rec = rec.merge(clu[["country", "formation_start", "chance_same_cluster"]], on=["country", "formation_start"])
     table = rec.groupby(["country", "pair"]).agg(windows_both_eligible=("same_cluster", "size"),
                                                  same_cluster=("same_cluster", "mean"),
+                                                 chance_same_cluster=("chance_same_cluster", "mean"),
                                                  selected_pca_kmeans=("in_pca_top", "mean"),
                                                  selected_ggr=("in_ggr_top", "mean")).reset_index()
     table.to_csv(res / "pca_recovery_by_pair.csv", index=False)
