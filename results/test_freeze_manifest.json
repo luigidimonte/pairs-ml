@@ -43,6 +43,13 @@
         "src/clean_data.py": "8bdfd34aee48d6a2dc3d4d1629b02f85bbb4974eaafa44c77e3af2384f64b472",
         "src/build_universe.py": "07115f2011801d1213e1fda3d999fcae7a2da93059002096a28e2884741d3325"
       }
+    },
+    {
+      "recorded_utc": "2026-11-11T11:48:53+00:00",
+      "reason": "documentation only: comment of backtest.cost_anchor_bps (value unchanged, 58) states the secondary source verified verbatim",
+      "sha256_after_change": {
+        "config.yaml": "17f397b95d4ae090b43e827515e39f7a9d74afbf614e10f393a930b754e982c3"
+      }
     }
   ]
 }

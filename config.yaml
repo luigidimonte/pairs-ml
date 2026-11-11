@@ -85,7 +85,7 @@ ml:                                      # step 5 (all [CHOICE, approved] unless
     gaussian_process: {kernel: "1.0 * RBF(1.0)"}
 
 backtest:                                # step 6 (all [CHOICE, approved] unless stated)
-  cost_anchor_bps: 58                    # [SOURCED, secondary] (commission 9 + market impact 20) x 2 per complete pairs trade, Do and Faff (2012) as described by Rad, Low and Faff (2016); primary source to be verified
+  cost_anchor_bps: 58                    # [SOURCED, secondary] (commission 9 + market impact 20) x 2 per complete pairs trade: Do and Faff (2012) figures as reported by Rad, Low and Faff (2016), section 4.4 ("declines to 9 bps for recent years", "20 bps for 1989 onward", "we double these costs to cover each complete pairs trade"); checked verbatim on the author copy https://randlow.github.io/2016_QF_PairsTrading.pdf (local copy data/external/rad_low_faff_2016_author_copy.pdf, sha256 bb32d3232c6b4b195f3976aa10a14828bfce0bacead4ae4f3e981249737b5c1e); primary source not accessed (paywalled; SSRN download blocked); US institutional estimates applied to all four countries
   cost_grid_bps: [0, 10, 20, 30, 40, 58, 80, 100]   # per complete pairs trade, as a fraction of the capital in one leg, charged when the trade opens
   primary_strategy: ml_xgboost_20_p50        # fixed before the test period was used: best development log loss
   models: [logistic, tree, xgboost, neural_net, gaussian_process]

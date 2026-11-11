@@ -11,7 +11,7 @@ We ask whether machine learning can select stock pairs that move together, and w
 
 **ML filter.** At each GGR signal day, models (logistic regression, decision tree, XGBoost, neural network, Gaussian process) predict whether the trade, closed at convergence or after at most h = 5, 10, 20 days, ends with positive gross P&L. 844,265 observations, 17 features known at the signal day. Walk-forward validation on 2013-2019 with a 28-day embargo, hyperparameters from small grids by out-of-fold log loss.
 
-**Costs.** 58 basis points per complete pairs trade, (9 commission + 20 market impact) x 2, from Do and Faff (2012) as described by Rad, Low and Faff (2016); grid 0-100 bps and break-even cost reported. Short-selling fees are not modelled.
+**Costs.** 58 basis points per complete pairs trade, (9 commission + 20 market impact) x 2. The figures are those of Do and Faff (2012) for recent years, taken from the secondary description in Rad, Low and Faff (2016, section 4.4, checked verbatim); the primary article could not be accessed. They are US institutional estimates and are applied to all four countries, so a grid of 0-100 bps and the break-even cost are reported for every strategy. Short-selling fees are not modelled.
 
 ## 2. Results
 **Recovery of the 19 dual-class pairs (2010-2026 windows).** Both stocks fall in the same cluster in 97% of windows (chance: 7%) and the pair is among the 20 selected in 66% of windows, against 61% for the GGR distance alone. With cluster count up to 200 the figures barely change (97% / 71% on a sample of windows), so the result does not depend on k. The silhouette score keeps rising with k, which signals weak cluster structure: the distance ranking, not the clusters, does most of the work. The method also finds 54 further same-company pairs that are not in our list of 19 (Volvo, SKF, Ericsson, Roche and others); the list of verified pairs is therefore incomplete.
@@ -43,7 +43,7 @@ Bootstrap 95% intervals (stationary, 20-day blocks) for the net Sharpe: GGR [-0.
 
 ## 4. Limitations
 1. Survivorship bias: the universe is today's listings, so delisted stocks are missing. This probably flatters all strategies; its size is unknown (an extension with historical constituents on one country would measure it).
-2. Costs come from a secondary description of Do and Faff (2012); the primary source should be checked. Short-selling fees and borrow availability (relevant for small Swedish shares) are not modelled.
+2. Costs come from a secondary description of Do and Faff (2012) (Rad, Low and Faff, 2016, checked verbatim); the primary article was not accessed. They are US estimates applied to Switzerland, Germany and Sweden, where costs may differ, which is why break-even costs are reported. Short-selling fees and borrow availability (relevant for small Swedish shares) are not modelled.
 3. The list of 19 verified pairs is incomplete, the extra 54 pairs are identified by rules and not yet manually verified (some are second trading lines of the same share, such as ABB, or foreign listings of a share already in the list, such as Alphabet on Xetra).
 4. Yahoo data: SSAB-B on 29 July 2025 is not verified; share ratios for Swiss companies lack links to company documents.
 5. Foreign companies cross-listed on Xetra are included in the German universe.
