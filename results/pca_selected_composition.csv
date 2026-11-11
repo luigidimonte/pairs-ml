@@ -1,9 +1,9 @@
 country,method,other,probable_dual_class,verified_dual_class
-CH,ggr,2982,282,396
-CH,pca_kmeans,2808,332,520
+CH,ggr,3124,135,401
+CH,pca_kmeans,2981,160,519
 DE,ggr,3185,202,273
 DE,pca_kmeans,3089,234,337
-SE,ggr,1177,1835,648
-SE,pca_kmeans,1186,1801,673
+SE,ggr,1176,1836,648
+SE,pca_kmeans,1176,1804,680
 US,ggr,2571,516,573
 US,pca_kmeans,2585,517,558

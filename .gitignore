@@ -28,3 +28,8 @@ runs/confirmation_dkfi/data/universe/
 runs/confirmation_dkfi/data/clean/
 runs/confirmation_dkfi/results/pca_parts/
 runs/confirmation_dkfi/results/backtest_cache/
+runs/reversals/
+runs/no_second_line/
+results/_pre_fix/
+data/_pre_fix/
+runs/confirmation_dkfi/data/universe/

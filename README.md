@@ -49,12 +49,13 @@ python -m src.verify_environment   # checks this environment reproduces the step
 Long steps save partial results and can be restarted. Random seed: 42. Yahoo Finance data change over time:
 the download manifests record the snapshot date and hashes used for the reported results.
 
-## Main results (test period 2020-2026, four countries, equal weights)
+## Main results (test period 2020-2026, four countries, equal weights, after the data corrections and the second-line filter)
 | Strategy | Sharpe gross | Sharpe net at 58 bps | Break-even cost |
 |---|---|---|---|
-| GGR distance | 0.99 | 0.00 | 56 bps |
-| PCA + k-means pairs | 1.15 | 0.22 | 69 bps |
-| PCA + k-means + ML filter (pre-specified: XGBoost, 20 days, 50%) | 1.29 | -0.65 | 38 bps |
-| Same-company pairs only (exploratory, not pre-specified) | 1.85 | 0.86 | 105 bps |
+| GGR distance | 0.73 | -0.31 | 39 bps |
+| PCA + k-means pairs | 1.11 | 0.09 | 59 bps |
+| PCA + k-means + ML filter (pre-specified: XGBoost, 20 days, 50%) | 1.29 | -1.14 | 30 bps |
+| Same-company pairs only (exploratory, not pre-specified) | 1.75 | 0.74 | 100 bps |
 
+The exploratory strategy was not confirmed on Denmark and Finland (pre-registered test: net Sharpe 0.07, t 0.21).
 Negative and exploratory results are reported as such; see `docs/REPORT.md`.

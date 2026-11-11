@@ -1,0 +1,5 @@
+country,method,other,probable_dual_class,verified_dual_class
+DK,ggr,3215,16,429
+DK,pca_kmeans,3111,34,482
+FI,ggr,3016,422,222
+FI,pca_kmeans,2859,478,295

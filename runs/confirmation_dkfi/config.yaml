@@ -170,6 +170,10 @@ robustness:
   - 120
   - 200
   k_sample_every_n_windows: 12
+  reversal_sensitivity:
+    reversal_share_band:
+    - 0.8
+    - 1.2
 models:
   list:
   - logistic_regression

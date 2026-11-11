@@ -60,6 +60,19 @@
         "src/recovery_extended.py": "26c68dba03fd635b78d1d98727d2035586f79c710eef0d8dbd530d77b8829593",
         "data/dual_class_pairs_extended.csv": "6f289a1828a92a6ab054cd327dcd340ede6c703cbfc4ce26c7030c779c51882e"
       }
+    },
+    {
+      "recorded_utc": "2026-11-11T15:01:53+00:00",
+      "reason": "single recomputation after tasks B-E: data corrections, second-line filter, extended recovery, reversal sensitivity, confirmation on DK/FI (not confirmed), intermediate run without the filter; ML hyperparameters unchanged",
+      "sha256_after_change": {
+        "config.yaml": "373a102c5a81f186ad441e8c859f36d9097269576f78d9c5f31d05d29e81cea1",
+        "src/variant_setup.py": "eeea412e3fdb676b9f47ceb3dc43992191df1eb42695f02601a34c406db7d235",
+        "data/ml_dataset.csv.gz": "1fa4fb6fff9171d900d10e3bf76dbb3d6998af09e2ac742af4d0e79f812f5453",
+        "results/backtest_summary.csv": "2edf69f73bb3f33ebf435c8c0f3a7f56f2400fa702ce3f144004eda1a7cfbee3",
+        "results/before_after_comparison.csv": "f4f0460e73d9414922ea7caddca882d327e0ab70b41e2c20d498760353d7d416",
+        "runs/confirmation_dkfi/results/backtest_summary.csv": "3bc26c4647dfb36f087a660324e2ef97210de48171654c93e76dd77d3b602cb0",
+        "results/recovery_extended_summary.csv": "187e5377d9be3b0b35a928dc514a57264ca4378ee254617bf03fa33bbcec0176"
+      }
     }
   ]
 }

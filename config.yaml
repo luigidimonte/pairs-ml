@@ -103,6 +103,7 @@ robustness:                              # step 7 (all [CHOICE]: statistical met
   calendar_shares: [0.3, 0.5, 0.7]       # sensitivity of the GGR benchmark (gross)
   k_grid_extended: [5, 10, 15, 20, 30, 50, 80, 120, 200]   # sensitivity of the cluster count, on a sample of windows
   k_sample_every_n_windows: 12
+  reversal_sensitivity: {reversal_share_band: [0.8, 1.2]}   # [CHOICE, approved] candidate days of results/data_reversal_scan.csv treated as days without trading in a separate run (runs/reversals); not corrected in the main data
 
 # costs: see backtest.cost_anchor_bps and backtest.cost_grid_bps (the old [TODO] placeholder was removed)
 

@@ -1,0 +1,3 @@
+country,n_tickers,n_dates_union,n_dates_country_calendar,min_active_share,n_returns_over_flag
+DK,125,4284,4205,0.5,610
+FI,172,4284,4231,0.5,657
