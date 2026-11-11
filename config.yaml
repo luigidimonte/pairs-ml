@@ -174,3 +174,20 @@ universe:
     applies_to: formation_window         # primary (point in time); the strict variant also drops pairs breaching in the trading window (look-ahead, reported separately)
   constituents_source: "current listings from the Yahoo screener (see screen)"
   survivorship_bias: "declared limitation: delisted and ex-constituent stocks are missing; author preferred not to use Bloomberg/Datastream/WRDS. Optional extension: one country with historical constituents to measure the effect"
+
+confirmation:                            # task E: independent confirmation of the exploratory strategy pca_dualclass on new countries
+  # Written BEFORE any data of the new countries were downloaded or seen. The result is reported whatever it is.
+  countries: [DK, FI]                    # [CHOICE, approved] Denmark and Finland: many A/B share classes, same exchange group (Nasdaq Nordic) as Sweden
+  screen:                                # [CHOICE, approved] same rule as the other countries: all equities of the main exchange, Yahoo screener
+    DK: {region: dk, exchanges: [CPH]}   # Nasdaq Copenhagen
+    FI: {region: fi, exchanges: [HEL]}   # Nasdaq Helsinki
+  same_rules_as_main: "size filter, name filter, second-line filter, calendar (50% active share), liquidity and return-error rules, GGR and PCA + k-means settings, costs: all taken unchanged from the sections above"
+  strategy: pca_dualclass                # unchanged definition: PCA + k-means pairs classified as verified or probable dual-class by the same functions of src/pca_kmeans.py (stem, words); no code change
+  run_dir: runs/confirmation_dkfi        # the unchanged pipeline is run there (PAIRS_ROOT), so the main results are never touched
+  evaluation: {series: pooled_equal_weight_DK_FI, period: test, cost_bps: 58, newey_west_lags: 20}
+  success:                               # [CHOICE, approved before any new data were seen]
+    net_sharpe_above: 0.0
+    newey_west_t_at_least: 1.96          # two-sided 5%, the level used for the other tests of the project
+    min_test_trades: 100                 # fewer trades than this: "inconclusive"
+  outcomes: [confirmed, not_confirmed, inconclusive]   # confirmed = both conditions met with enough trades; development-period result reported alongside
+

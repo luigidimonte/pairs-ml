@@ -24,3 +24,7 @@ results/env_check_run.log
 results/calendar_run.log
 data/external/
 results/recovery_ext_cache/
+runs/confirmation_dkfi/data/universe/
+runs/confirmation_dkfi/data/clean/
+runs/confirmation_dkfi/results/pca_parts/
+runs/confirmation_dkfi/results/backtest_cache/

@@ -5,7 +5,11 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-ROOT = Path(__file__).resolve().parents[1]
+import os
+
+# Project root. PAIRS_ROOT lets the unchanged pipeline run in another folder with its own config.yaml, data/ and results/
+# (used only for the confirmation on new countries, task E); by default it is the repository itself.
+ROOT = Path(os.environ.get("PAIRS_ROOT", Path(__file__).resolve().parents[1])).resolve()
 
 
 def load_config(path=None):
