@@ -84,6 +84,25 @@ ml:                                      # step 5 (all [CHOICE, approved] unless
     neural_net: {hidden_layers: [[16], [32], [16, 16], [32, 32]], alpha: 0.01, max_iter: 200}
     gaussian_process: {kernel: "1.0 * RBF(1.0)"}
 
+backtest:                                # step 6 (all [CHOICE, approved] unless stated)
+  cost_anchor_bps: 58                    # [SOURCED, secondary] (commission 9 + market impact 20) x 2 per complete pairs trade, Do and Faff (2012) as described by Rad, Low and Faff (2016); primary source to be verified
+  cost_grid_bps: [0, 10, 20, 30, 40, 58, 80, 100]   # per complete pairs trade, as a fraction of the capital in one leg, charged when the trade opens
+  primary_strategy: ml_xgboost_20_p50        # fixed before the test period was used: best development log loss
+  models: [logistic, tree, xgboost, neural_net, gaussian_process]
+  probability_thresholds: [0.4, 0.5, 0.6]
+  newey_west_lags: 20
+  trade_assigned_to_period_by: entry_date   # a trade belongs to the test period if it opens on or after test_start
+  countries_pooled: equal_weight
+
+robustness:                              # step 7 (all [CHOICE]: statistical methods are standard, parameters are ours)
+  bootstrap: {method: stationary, mean_block_days: 20, n_boot: 5000}   # Politis and Romano (1994); block length = longest label horizon / overlap of portfolios
+  multiple_testing: holm                 # Holm (1979), family = all strategies with at least one test-period trade, two-sided Newey-West p-values
+  significance_level: 0.05
+  walk_forward_models: [logistic, tree, xgboost, neural_net]   # Gaussian process skipped: it never predicts above 50%
+  calendar_shares: [0.3, 0.5, 0.7]       # sensitivity of the GGR benchmark (gross)
+  k_grid_extended: [5, 10, 15, 20, 30, 50, 80, 120, 200]   # sensitivity of the cluster count, on a sample of windows
+  k_sample_every_n_windows: 12
+
 costs:
   bps_grid: null                # [TODO] step 6: anchor the central level on Do and Faff (2012), report a grid, never a single number
 

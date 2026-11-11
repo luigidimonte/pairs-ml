@@ -1,0 +1,14 @@
+{
+  "frozen_before_first_test_prediction_utc": "2026-11-06T10:38:48+00:00",
+  "sha256": {
+    "config.yaml": "6e91ace045d922fb2c1486ab9c41f5b865fb67c2f8554eb2a1fd23c3e6505e1e",
+    "src/ml_dataset.py": "02d16c75acc84938524d4cbded394835f036d8a66f057e24a85877147f2a218a",
+    "src/ml_models.py": "d3d3f26f9154a23b60284ea6fdf0d522e8dc924bdf698219796fddd752537025",
+    "src/ml_predict_test.py": "172753466beb475fd6a215e9f5afb0b72f70a673ae02e82b1cc085d0b18d1c89",
+    "src/backtest.py": "b0e6ed5be59baa561021b14ff4418b8775afa7f145bce3de59e9b894faa2c45c",
+    "src/gatev.py": "bbb7bf6bdfb1d6c1b1bd24e79fc18a5e019c3c03e71eb68b64eb3da75a3dfeff",
+    "src/pca_kmeans.py": "62797b6f722999bf5d5d9f5849334b5e4901d8c489d0ad231360cbd258aec19b",
+    "results/ml_selected_hyperparameters.json": "9468ff3543afca9cdd5f4f964cefab0bb26c9ef4c8478d392ed1eff14a4e1cc2",
+    "data/ml_dataset.csv.gz": "cffc2382a9dc72edec4cdfe5a09a98046fd9efc4b89898641778737db101be7b"
+  }
+}

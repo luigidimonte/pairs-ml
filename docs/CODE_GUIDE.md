@@ -67,3 +67,35 @@ python -m src.pca_kmeans           # step 4: PCA + k-means selection and recover
 **Models and validation (`ml_models.py`).** Logistic regression, decision tree, XGBoost, neural network (scikit-learn MLP) and Gaussian process (fitted on a seeded random sample of 3,000 training rows for computational reasons), each with a small hyperparameter grid to limit multiple testing. Walk-forward validation inside the development period: validate on each year 2013-2019, train on earlier years whose trades ended at least 28 calendar days (20 trading days) before the validation year starts, so no training label overlaps the validation period. The hyperparameters with the lowest mean out-of-fold log loss are kept. The test period (2020 onwards) is never loaded in this step; it is used once, in step 6.
 
 **Result of the development period.** Predictive power is weak: AUC 0.52-0.54 (0.50 is chance), log loss 0.689-0.695 against 0.693 for a coin flip. The best model, XGBoost at horizon 20, raises the mean gross P&L per trade from about 0.07% (all signals) to about 0.12% (trades the model takes). Simple models win (strongest regularisation, shallowest trees, smallest network), and the Gaussian process collapses to a constant prediction. Whether such a small gain survives transaction costs is tested in step 6; negative results are reported as they are.
+
+## Step 6: backtest net of transaction costs (`ml_predict_test.py`, `backtest.py`)
+
+**Test discipline.** The final models are fitted once on the whole development period (2011-2019, with a 28-day embargo before the test period) using the hyperparameters chosen in step 5, and predict the test period (2020-2026). The code and the development data were frozen before this (SHA-256 hashes in `results/test_freeze_manifest.json`); no code was changed after seeing test results. The primary ML strategy (XGBoost, 20 days, 50% threshold) was fixed beforehand as the model with the best development log loss; all other variants are secondary and reported in full. The test-period results of the two benchmarks (GGR and PCA + k-means without ML) had already been seen in steps 3-4 (gross, nothing tuned on them).
+
+**Strategies.** GGR distance pairs; PCA + k-means pairs, every signal taken when flat; the same with a cap of h days on the holding period (needed to isolate the effect of the filter); and PCA + k-means pairs filtered by each model at horizon h and probability threshold 40%, 50%, 60% (45 variants). A signal is traded only if the pair has no open position, the spread has not already crossed zero the next day, and (for ML) the predicted probability exceeds the threshold. A trade belongs to the test period if it opens on or after 1 January 2020. With no cap and no model, the simulator reproduces the series of steps 3-4 (maximum daily difference 1e-16).
+
+**Costs.** Charged when a trade opens, as a fraction of the capital in one leg. The anchor is 58 basis points per complete pairs trade: (9 bps commission + 20 bps market impact) x 2, the Do and Faff (2012) figures as described by Rad, Low and Faff (2016); the primary source was not accessible and should be checked. Short-selling fees are not modelled (as in those studies). A grid from 0 to 100 bps is reported, together with the break-even cost (the cost at which the mean trade breaks even, equal to the mean gross P&L per trade).
+
+**Statistics.** Annualised mean, volatility, Sharpe ratio and a Newey-West t-statistic (20 lags, because overlapping portfolios make daily returns correlated). Countries are pooled with equal weights.
+
+**Result (test period, pooled over four countries).**
+- At 58 bps the benchmarks are about break-even: GGR Sharpe 0.00 (break-even cost 56 bps), PCA + k-means 0.22, t = 0.64 (break-even 69 bps). Neither is significantly different from zero.
+- The pre-specified ML strategy has a higher gross Sharpe (1.29) but is negative net of costs: -0.65 at 58 bps (t = -1.79). Capping the holding period creates many more trades, so every capped strategy, with or without the model, loses money at 58 bps.
+- Filtering helps modestly at equal cap (break-even cost for h = 20: 32 bps ungated, 38 bps with XGBoost), not enough to cover the cost anchor.
+- With a stricter 60% threshold the same model trades far less (3,814 trades, break-even 91 bps) and the net Sharpe is 0.56 (t = 1.92). This is a sensitivity result among 45 variants and cannot be selected after the fact; it is reported as such and tested further in step 7.
+- Gross results are strong in Sweden, where many pairs are A/B shares of the same company, and weak in Germany.
+
+## Step 7: robustness and extensions (`robustness_stats.py`, `ml_walkforward_test.py`, `robustness_design.py`)
+
+- **`robustness_stats.py`** reads the saved backtests (no new simulation): stationary bootstrap (Politis and Romano, 1994; mean block 20 days, 5,000 draws) for confidence intervals of the net Sharpe ratio and of its difference from GGR; Holm correction (Holm, 1979) over all strategies with test trades, using Newey-West p-values; Sharpe by calendar year; profit by type of pair (verified dual-class, probable dual-class, other).
+- **`ml_walkforward_test.py`** refits the models each test year using only past data (28-day embargo), with the hyperparameters of step 5, and `backtest.py` evaluates them as `mlwf_*` strategies. Conclusion unchanged.
+- **`robustness_design.py`** checks two design choices without touching the main results: the calendar threshold (30%, 50%, 70% give identical data) and the cluster count (extended grid up to 200 on a sample of windows; recovery changes little).
+- **Exploratory strategy `pca_dualclass`:** PCA + k-means pairs restricted to verified or probable dual-class pairs. It was defined after the profit decomposition of the test period, so it is labelled exploratory; the development-period result (Sharpe 0.94 net, t 4.4) did not inform it and supports it. The Holm correction counts it in the family of 81 strategies.
+- **Freeze note:** after the test predictions were made, `config.yaml` and `src/backtest.py` were extended with step 7 additions; all other frozen files are unchanged (hashes in `results/test_freeze_manifest.json`).
+
+## Before submission (open items)
+1. Verify the cost figures on the primary source (Do and Faff, 2012) or state clearly that they come from Rad, Low and Faff (2016).
+2. Verify SSAB-B on 29 July 2025 against an independent source; add company-document links for the Swiss share ratios (Lindt, Swatch, Schindler) in `data/dual_class_pairs.csv`.
+3. Optionally verify the 54 probable dual-class pairs (`results/probable_dual_class_candidates.csv`) and add them to the ground truth.
+4. Pin `requirements.txt` with the versions used (`pip list --format=freeze`).
+5. Optional extension: historical constituents for one country to measure survivorship bias.

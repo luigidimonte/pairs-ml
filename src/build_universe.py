@@ -40,12 +40,13 @@ def returns_on_own_days(prices):
     return pd.concat({c: prices[c].dropna().pct_change() for c in prices.columns}, axis=1).reindex(prices.index)
 
 
-def main():
+def main(share=None, out_dir=None, write_summary=True):
+    """share / out_dir override the config (used by the calendar sensitivity of step 7); the defaults rebuild the main data."""
     cfg = load_config()
     cal = cfg["cleaning"]["calendar_alignment"]
-    share = cal["min_active_share"]
+    share = cal["min_active_share"] if share is None else share
     folder = ROOT / cfg["universe"]["universe_dir"]
-    out = ROOT / cfg["data"]["clean_dir"]
+    out = out_dir or ROOT / cfg["data"]["clean_dir"]
     out.mkdir(parents=True, exist_ok=True)
     (ROOT / "results").mkdir(exist_ok=True)
 
@@ -57,7 +58,8 @@ def main():
     clash = sorted(set(meta.loc[drop, "symbol"]) & pair_tickers)
     if clash:
         raise SystemExit(f"Name rule would exclude dual-class pair tickers: {clash}")
-    meta.loc[drop, ["symbol", "country", "longName"]].to_csv(ROOT / ex["excluded_list_file"], index=False)
+    if write_summary:
+        meta.loc[drop, ["symbol", "country", "longName"]].to_csv(ROOT / ex["excluded_list_file"], index=False)
     print(f"Excluded by name rule: {int(drop.sum())} -> {meta.loc[drop].groupby('country').size().to_dict()}")
     meta = meta.loc[~drop]
     country_of = dict(zip(meta.symbol, meta.country))
@@ -84,7 +86,8 @@ def main():
                      "n_returns_over_flag": big})
         manifest[country] = {"tickers": len(cols), "dates": len(dates)}
     summary = pd.DataFrame(rows)
-    summary.to_csv(ROOT / "results" / "universe_summary.csv", index=False)
+    if write_summary:
+        summary.to_csv(ROOT / "results" / "universe_summary.csv", index=False)
     with open(out / "universe_clean_manifest.json", "w", encoding="utf-8") as f:
         json.dump({"min_active_share": share, "countries": manifest}, f, indent=2)
     pd.set_option("display.width", 200)

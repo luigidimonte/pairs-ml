@@ -13,3 +13,9 @@ data/universe/universe_volume_*.csv.gz
 results/pca_parts/cache/
 data/ml_dataset.csv.gz
 results/ml_cache/
+results/backtest_cache/
+results/ml_test_predictions.csv.gz
+results/backtest_run.log
+data/clean_share*/
+results/ml_wf_cache/
+results/ml_wf_predictions.csv.gz
