@@ -30,6 +30,8 @@ python -m src.download_universe      # size filter and prices of the universe (a
 python -m src.build_universe         # country calendars, name filter, clean returns
 python -m src.gatev                  # step 3: GGR benchmark (gross)
 python -m src.pca_kmeans             # step 4: PCA + k-means selection, recovery of the dual-class pairs
+python -m src.recovery_extended      # task D: secondary recovery result on the extended set of 56 pairs
+python -m src.scan_reversals         # diagnostic list of one-day price reversals (nothing is changed)
 python -m src.ml_dataset             # step 5: observations, labels, features
 python -m src.ml_models              # step 5: models and walk-forward validation (development only)
 python -m src.ml_predict_test        # step 6: final models predict the test period (used once)

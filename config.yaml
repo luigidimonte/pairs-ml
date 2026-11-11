@@ -15,6 +15,7 @@ data:
   raw_dir: data/raw
   clean_dir: data/clean
   pairs_file: data/dual_class_pairs.csv    # [SOURCED] 19 pairs verified on company, SEC and Nasdaq documents
+  pairs_file_extended: data/dual_class_pairs_extended.csv   # [CHOICE, approved, task D] the 19 + 37 pairs verified on official sources; SECONDARY recovery result only (the 37 were found by the method itself)
   indices: ["^SSMI", "^GDAXI", "^OMX", "^GSPC"]   # [SOURCED] passive market benchmarks used in the earlier exploration
   excluded_pairs:                          # [SOURCED] excluded after verification, declared in the report
     - {company: Roche, reason: "ROG exchanged for ROP in March 2026, no history on Yahoo"}
@@ -165,6 +166,8 @@ universe:
     name_regex: "fund|etf|municipal|income trust|dividend trust|physical"   # case-insensitive, on longName/shortName
     symbol_regex: "PREF"                 # Swedish preferred share tickers
     excluded_list_file: results/universe_excluded_by_name.csv
+    second_line_regex: "2[.,] ?LINIE"     # [CHOICE, approved, added after the test freeze] Swiss second trading lines (e.g. "ABB LTD N 2. LINIE") on Yahoo shortName: buyback lines on which only the company buys; not investable, not a share class
+    second_line_list_file: results/universe_excluded_second_lines.csv
   returns_error_rule:                    # [CHOICE, approved] a ticker with a daily return above max_up or below max_down in a window does not take part in that window
     max_up: 1.0
     max_down: -0.5

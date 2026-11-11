@@ -19,6 +19,8 @@ python -m src.download_universe    # size filter and prices of the whole univers
 python -m src.build_universe       # country calendars and clean returns for the universe
 python -m src.gatev                # step 3: GGR distance benchmark
 python -m src.pca_kmeans           # step 4: PCA + k-means selection and recovery of the 19 pairs
+python -m src.recovery_extended    # task D: secondary recovery result on the extended set of 56 pairs
+python -m src.scan_reversals       # diagnostic list of one-day price reversals (nothing is changed)
 python -m src.ml_dataset           # step 5: observations, labels, features
 python -m src.ml_models            # step 5: models and walk-forward validation (development only)
 python -m src.ml_predict_test      # step 6: final models predict the test period (used once)
@@ -129,6 +131,20 @@ python -m src.verify_environment   # checks this environment reproduces the step
 - **Not corrected.** XCA.DE (Credit Agricole on Xetra) on 20 March 2020: +32% on 50 shares, then back; the Frankfurt venue shows +0.5%, but no Xetra source was reachable, so the rule (two sources on a different value) is not met. Left unchanged and declared. The nine US cases of March 2020 and LILA/TRTX were confirmed by Investing.com as real moves. Full list: `results/data_verification.csv`.
 - **Planned sensitivity (approved).** The other candidate days of `results/data_reversal_scan.csv` with `reversal_share` between 0.8 and 1.2 (a [CHOICE], approved) are not corrected; in the single recomputation they are set to missing in a separate copy of the data, and GGR, PCA + k-means and the same-company strategy are re-run on it (gross and net) to show whether the results depend on them.
 - **Status.** The rule is in place but the dependent results have NOT been recomputed yet: one single recomputation is planned after tasks D and E. Until then the tables in `results/` are those of the uncorrected data.
+
+## Swiss second trading lines (`build_universe.py`, config `universe.name_exclude.second_line_regex`)
+
+- **What they are.** SIX lets a company open a separate order book with its own security number for a share buyback, "commonly referred to as a second trading line" (SIX, *Separate trading lines*; Baer & Karrer, 2026). The buyer on that line is the company; the 35% Swiss withholding tax is deducted from the price paid to sellers (Mondaq, 2024), so the line trades below the main line. It is the same share, not a share class, and an investor cannot buy it or sell it short.
+- **How it was found.** While classifying the 54 probable dual-class pairs in task D (after the test results had been computed), seven of them turned out to be a main line paired with its own second line (Yahoo shortName "... 2. LINIE"). They made 13.6% of the GGR gross profit in the test period with only 3% of the trades (245 bps per trade), and lost money in the development period. As with the closed-end funds in step 3, a result that looked too good was traced to securities that should not be in the universe.
+- **Rule.** Tickers whose Yahoo shortName matches `2[.,] ?LINIE` are removed from the universe (11 Swiss tickers, list in `results/universe_excluded_second_lines.csv`). This is a correction of the universe definition, declared as made after the test freeze; results before and after the filter are both reported.
+
+## Extended ground truth (task D, `data/dual_class_pairs_extended.csv`, `recovery_extended.py`)
+
+- **Classification of the 54 probable pairs.** 32 pairs of two share classes of one company on one exchange (22 Swedish, 3 German, 7 US), 3 tracking-stock pairs (Liberty Braves / Atlanta Braves, Liberty Formula One, Liberty Live), 4 foreign listings (Alphabet, Ericsson, Maersk on Xetra; Petrobras ADRs), 1 pair of different entities (Brookfield Renewable partnership and corporation), Roche bearer share and participation certificate, 10 pairs involving second trading lines, 3 false positives (different cantonal banks; Latour and Oresund).
+- **Added (37), each with an official source in `source_url`.** The 32 share-class pairs (Swedish listings and ISINs from the public Nasdaq Nordic API; German company investor pages; US SEC filings), the 3 tracking stocks, Maersk on Xetra (classes named A and B; Nasdaq Copenhagen ISINs) and Roche (Genussscheine exchanged 1:1 for participation certificates on 17 March 2026, same dividend rights, so Yahoo's ROP history is continuous).
+- **Not added.** Alphabet and Ericsson on Xetra (the two Yahoo lines have the same name and no official Xetra source could be reached to tell the classes apart), Petrobras (preferred shares have different dividend rights), Brookfield (two entities), second lines, false positives.
+- **Primary and secondary results.** The 19 original pairs remain the primary recovery result (`pca_kmeans.py`). `recovery_extended.py` repeats the same per-window computation for all 56 pairs, using the frozen functions without changing them (checked on a window: identical results for the original pairs). The 37 added pairs were found by the method itself, so their recovery is biased upwards; this is stated in the report.
+- **Exploratory strategy unchanged.** `pca_dualclass` keeps its frozen definition (ticker and company-name rules of `pca_kmeans.py`); it is only recomputed on the corrected universe.
 
 ## Change log after the test freeze
 - Task A (housekeeping): universe count in the report corrected to 4,736 (4,946 downloaded minus 210 removed by name; sum of `results/universe_summary.csv`); run order completed in README and this guide; superseded config entries removed (`costs.bps_grid`, `models.hyperparameters`, `universe.index_per_country`) and `universe.screen` marked as approved; new `src/verify_environment.py`; GGR backtest at 30% and 70% calendars run. No result of the main analysis changed.

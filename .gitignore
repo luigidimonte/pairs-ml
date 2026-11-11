@@ -23,3 +23,4 @@ results/env_check_cache/
 results/env_check_run.log
 results/calendar_run.log
 data/external/
+results/recovery_ext_cache/

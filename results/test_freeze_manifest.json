@@ -50,6 +50,16 @@
       "sha256_after_change": {
         "config.yaml": "17f397b95d4ae090b43e827515e39f7a9d74afbf614e10f393a930b754e982c3"
       }
+    },
+    {
+      "recorded_utc": "2026-11-11T11:59:52+00:00",
+      "reason": "universe correction found after the test results (declared): Swiss second trading lines removed (11 tickers); task D extended ground truth (secondary result only) and recovery_extended.py; dependent results not yet recomputed",
+      "sha256_after_change": {
+        "config.yaml": "e057f49d03db5b7b07b256c738862c6b5d42e029f321109eb38bf36bf2e1b5eb",
+        "src/build_universe.py": "cb66f864e73b51b6667d868098adf706378cbd7955be1698b309d425ec3fb429",
+        "src/recovery_extended.py": "26c68dba03fd635b78d1d98727d2035586f79c710eef0d8dbd530d77b8829593",
+        "data/dual_class_pairs_extended.csv": "6f289a1828a92a6ab054cd327dcd340ede6c703cbfc4ce26c7030c779c51882e"
+      }
     }
   ]
 }

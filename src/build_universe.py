@@ -61,7 +61,14 @@ def main(share=None, out_dir=None, write_summary=True):
     if write_summary:
         meta.loc[drop, ["symbol", "country", "longName"]].to_csv(ROOT / ex["excluded_list_file"], index=False)
     print(f"Excluded by name rule: {int(drop.sum())} -> {meta.loc[drop].groupby('country').size().to_dict()}")
-    meta = meta.loc[~drop]
+    # Swiss second trading lines (buyback lines, only the company buys): same share as the main line, not investable
+    second = meta["shortName"].fillna("").str.contains(ex["second_line_regex"], case=False, regex=True) & ~drop
+    if set(meta.loc[second, "symbol"]) & pair_tickers:
+        raise SystemExit(f"Second-line rule would exclude dual-class pair tickers: {sorted(set(meta.loc[second, 'symbol']) & pair_tickers)}")
+    if write_summary:
+        meta.loc[second, ["symbol", "country", "shortName", "longName"]].to_csv(ROOT / ex["second_line_list_file"], index=False)
+    print(f"Excluded as second trading lines: {int(second.sum())}")
+    meta = meta.loc[~drop & ~second]
     country_of = dict(zip(meta.symbol, meta.country))
     close = pd.read_csv(latest(folder, "universe_close_*.csv.gz"), index_col=0, parse_dates=True)
     adj = pd.read_csv(latest(folder, "universe_adj_close_*.csv.gz"), index_col=0, parse_dates=True)
