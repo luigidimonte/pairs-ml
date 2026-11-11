@@ -14,7 +14,7 @@ import json
 
 import pandas as pd
 
-from src.utils import ROOT, load_config
+from src.utils import ROOT, apply_no_trading_days, apply_price_corrections, load_config
 
 
 def latest(folder, pattern):
@@ -71,6 +71,9 @@ def main(share=None, out_dir=None, write_summary=True):
     if "GOOG" in close.columns:
         for df in (close, adj, vol):
             df.loc[df.index < c_start, "GOOG"] = float("nan")
+    # single wrong Yahoo prices confirmed by two independent sources (config: cleaning.price_corrections)
+    print(f"Prices corrected from independent sources: {apply_price_corrections(close, adj, cfg)}")
+    print(f"Days without trading masked: {apply_no_trading_days(close, adj, vol, cfg)}")
 
     rows, manifest = [], {}
     for country in cfg["data"]["countries"]:

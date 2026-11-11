@@ -10,5 +10,39 @@
     "src/pca_kmeans.py": "62797b6f722999bf5d5d9f5849334b5e4901d8c489d0ad231360cbd258aec19b",
     "results/ml_selected_hyperparameters.json": "9468ff3543afca9cdd5f4f964cefab0bb26c9ef4c8478d392ed1eff14a4e1cc2",
     "data/ml_dataset.csv.gz": "cffc2382a9dc72edec4cdfe5a09a98046fd9efc4b89898641778737db101be7b"
-  }
+  },
+  "post_freeze_changes": [
+    {
+      "recorded_utc": "2026-11-11T10:46:12+00:00",
+      "reason": "data fix (not a design change): SSAB-B.ST close of 2025-07-29 corrected from 42.00 to 57.16, confirmed by Nasdaq Nordic and Investing.com (config: cleaning.price_corrections); step 7 additions to config.yaml and src/backtest.py; dependent results not yet recomputed",
+      "sha256_after_change": {
+        "config.yaml": "377d7fab757fd7956dd326391551b0262fac14b92bb1083d98ec7688e892101a",
+        "src/utils.py": "c19530f89887bcd807f5af85a8aebb86e51389eea4b25ea6143c011ca3798255",
+        "src/clean_data.py": "984e69d520c0c838e01cb2a7f0955ff90619240c2c617d2b58a9bb135f045e7f",
+        "src/build_universe.py": "355784bce7c2c1117d220b6ea67bdbc0ec0920b17fa0e46692ca5176bab2a605",
+        "src/backtest.py": "aeadf830907a96bc0a3133f32753184a8b1bd2d14ccbac42ba219866c71e0e78"
+      }
+    },
+    {
+      "recorded_utc": "2026-11-11T11:45:01+00:00",
+      "reason": "data fix (not a design change): TEL2-B.ST close of 2025-07-29 corrected from 191.10 to 151.45, confirmed by Nasdaq Nordic and Investing.com; Swiss ratio links added to data/dual_class_pairs.csv; dependent results not yet recomputed",
+      "sha256_after_change": {
+        "config.yaml": "264d6f1dcaf8a2dbf96a063a32bf865d9e790b8db57f83f4b76f5c4e8c1b062e",
+        "data/dual_class_pairs.csv": "778bceee3d21561ca9ae74f9da409ea1f0382293b7501d701e4047ea1f7a84fa",
+        "src/utils.py": "c19530f89887bcd807f5af85a8aebb86e51389eea4b25ea6143c011ca3798255",
+        "src/clean_data.py": "984e69d520c0c838e01cb2a7f0955ff90619240c2c617d2b58a9bb135f045e7f",
+        "src/build_universe.py": "355784bce7c2c1117d220b6ea67bdbc0ec0920b17fa0e46692ca5176bab2a605"
+      }
+    },
+    {
+      "recorded_utc": "2026-11-11T11:46:59+00:00",
+      "reason": "data fix (not a design change): ISN.SW 5, 8, 9 April 2024 set to missing (trading suspended for the 1:5 split, company release + Investing.com); XCA.DE 2020-03-20 left unchanged (not verifiable); dependent results not yet recomputed",
+      "sha256_after_change": {
+        "config.yaml": "d18621256e7e36e9a6e8e674a3f2f3bc67c2de40d7a6a558fb24303aed35eef6",
+        "src/utils.py": "1da0716544540917b55daaec1e64994d6390d396bef3c1e46f845bead29d8e6b",
+        "src/clean_data.py": "8bdfd34aee48d6a2dc3d4d1629b02f85bbb4974eaafa44c77e3af2384f64b472",
+        "src/build_universe.py": "07115f2011801d1213e1fda3d999fcae7a2da93059002096a28e2884741d3325"
+      }
+    }
+  ]
 }

@@ -9,7 +9,7 @@ import json
 
 import pandas as pd
 
-from src.utils import ROOT, load_config
+from src.utils import ROOT, apply_no_trading_days, apply_price_corrections, load_config
 
 
 def latest(prefix, raw_dir):
@@ -53,6 +53,11 @@ def main():
     n_masked = int(close.loc[mask, "GOOG"].notna().sum())
     for df in (close, adj, volume):
         df.loc[mask, "GOOG"] = float("nan")
+
+    # 1b. Single wrong Yahoo prices confirmed by two independent sources (config: cleaning.price_corrections)
+    n_fixed = apply_price_corrections(close, adj, cfg)
+    print(f"Prices corrected from independent sources: {n_fixed}")
+    print(f"Days without trading masked: {apply_no_trading_days(close, adj, volume, cfg)}")
 
     # 2. Volume of market indices is not meaningful
     if not c["volume_for_indices"]:

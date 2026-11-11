@@ -22,3 +22,4 @@ results/ml_wf_predictions.csv.gz
 results/env_check_cache/
 results/env_check_run.log
 results/calendar_run.log
+data/external/

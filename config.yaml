@@ -118,8 +118,34 @@ cleaning:
     rule: country_calendar_min_active_share
     min_active_share: 0.5
     robustness_shares: [0.3, 0.7]       # to be run in step 7
-  known_issues_to_verify:               # [TODO] must be checked on an independent source before submission
-    - {ticker: "SSAB-B.ST", date: "2025-07-29", close: 42.00, evidence: "isolated -27% then +37% next day, sister class SSAB-A unchanged, normal volume", status: "not verified, data left unchanged"}
+  price_corrections:                    # [CHOICE, approved] single prices shown wrong by Yahoo and confirmed by TWO independent sources; raw files are never edited
+    # rule: close := value; adj_close := value x Yahoo's own adjustment factor (adj_close / close) of that date; volume unchanged.
+    # Source files are kept locally in data/external/ (git-ignored, like all data) and identified by sha256.
+    - ticker: "SSAB-B.ST"
+      date: "2025-07-29"
+      yahoo_close: 42.00
+      value: 57.16
+      sources:
+        - {name: "Nasdaq Nordic, historical prices SSAB B", file: "data/external/nasdaqnordic_SSAB-B_ssabb_20261111_114129.csv", sha256: "f21474e500e442d1459fdafc39094a9aa9651fce0358c8dcb14e4abd55f12046", close: 57.16, low: 57.12, high: 58.30}
+        - {name: "Investing.com, SSAB B historical data", file: "data/external/investing_SSAB-B_20250715_20250825.csv", sha256: "24f9ef7088b05080048c586ad5bc5e5fcb0d117dfab18645140d3a6f3b8d45d7", close: 57.16}
+      evidence: "Yahoo 42.00 is outside the day's range (57.12-58.30); -27% then +37% next day while SSAB-A moved -0.9%; all other days 15 Jul - 30 Sep 2025 agree to 2e-6"
+      note: "volume not changed: Yahoo and Investing.com 2.17M, Nasdaq Nordic 1.79M, so the two sources disagree"
+    - ticker: "TEL2-B.ST"
+      date: "2025-07-29"
+      yahoo_close: 191.10
+      value: 151.45
+      sources:
+        - {name: "Nasdaq Nordic, historical prices TEL2 B (orderbook TX225, ISIN SE0005190238), api.nasdaq.com/api/nordic/instruments/TX225/chart/download", file: "data/external/nasdaqnordic_TEL2-B_TX225_20250701_20250831.json", sha256: "b72e79e20cc42a951d6965778a7cb04c95be038493f2c0902624e6e2f6e29876", close: 151.45, low: 149.75, high: 151.60}
+        - {name: "Investing.com, Tele2 AB B historical data", file: "data/external/investing_TEL2-B_202506_202508.csv", sha256: "fa081cffb522043f046dc6f46c6689fcb93f98fd6a39e008fb5f3e0276e10ea6", close: 151.45}
+      evidence: "Yahoo 191.10 is outside the day's range (149.75-151.60); +27% then -23% next day while TEL2-A was unchanged; same day as the SSAB-B error; all other 43 days 1 Jul - 31 Aug 2025 agree"
+  no_trading_days:                      # [CHOICE, approved] days on which a stock did not trade but Yahoo shows invented prices: close, adj_close and volume become missing (no filling)
+    - ticker: "ISN.SW"
+      dates: ["2024-04-05", "2024-04-08", "2024-04-09"]
+      yahoo_close: [128.40, 112.60, 24.84]   # all with zero volume; 24.84 = 124.20 / 5, the last price divided again by the split ratio
+      sources:
+        - {name: "Intershop Holding AG release of 5 April 2024 (EQS): trading suspended from 4 April 2024, resumed by 10 April 2024 on a split basis (1:5 split approved by the AGM), ISIN CH0273774791", url: "https://webdisclosure.com/article/intershop-holding-ag-etr-temporary-suspension-of-intershop-shares-trading-due-to-share-split-ccwBvaCab9V"}
+        - {name: "Investing.com, Intershop historical data: no rows on 5, 8, 9 April 2024", file: "data/external/investing_ISN_202403_202404.csv", sha256: "34663665eb574562ddeb51c33955f959c0d6dc16b86acdae371474aee9eda52c"}
+      note: "SIX price history was not reachable automatically; the issuer's release is the primary source for the suspension"
 
 universe:
   pairs_within_country_only: true        # [CHOICE] approved: same currency, trading hours and calendar as the dual-class pairs

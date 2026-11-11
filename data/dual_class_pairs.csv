@@ -1,7 +1,7 @@
 country,company,ticker_A,ticker_B,ratio,a_has_higher_voting,source_url,note
-CH,Lindt,LISN.SW,LISP.SW,10,True,https://link.springer.com/chapter/10.1007/978-3-031-23194-0_9,"listing: Springer 2023; ratio from company documents (link to add)"
-CH,Swatch,UHR.SW,UHRN.SW,5,False,https://link.springer.com/chapter/10.1007/978-3-031-23194-0_9,"listing: Springer 2023; ratio from company documents (link to add)"
-CH,Schindler,SCHN.SW,SCHP.SW,1,True,https://link.springer.com/chapter/10.1007/978-3-031-23194-0_9,"listing: Springer 2023; ratio from company documents (link to add)"
+CH,Lindt,LISN.SW,LISP.SW,10,True,https://link.springer.com/chapter/10.1007/978-3-031-23194-0_9,"listing: Springer 2023; ratio 10 = nominal CHF 100 (registered share) / CHF 10 (participation certificate), company share information page https://www.lindt-spruengli.com/investors/share-information/ (capital as per 12 June 2025)"
+CH,Swatch,UHR.SW,UHRN.SW,5,False,https://link.springer.com/chapter/10.1007/978-3-031-23194-0_9,"listing: Springer 2023; ratio 5 = nominal CHF 2.25 (bearer) / CHF 0.45 (registered), Articles of Association art. 4 (May 2024) https://www.swatchgroup.com/sites/default/files/media-files/the-swatch-group-ltd-articles-of-association.pdf"
+CH,Schindler,SCHN.SW,SCHP.SW,1,True,https://link.springer.com/chapter/10.1007/978-3-031-23194-0_9,"listing: Springer 2023; ratio 1 = nominal CHF 0.10 for both registered share and participation certificate, same profit share per nominal value, Financial Report 2023 Corporate Governance https://group.schindler.com/content/dam/website/group/docs/corporate-governance/2023-schindler-fy-corporate-governance-de.pdf/_jcr_content/renditions/original./2023-schindler-fy-corporate-governance-de.pdf"
 DE,Volkswagen,VOW.DE,VOW3.DE,1,True,https://annualreport2025.volkswagen-group.com/group-management-report/shares-and-bonds/share-key-figures.html,"ordinary vs preferred"
 DE,Henkel,HEN.DE,HEN3.DE,1,True,https://www.henkel.com/investors-and-analysts/shares,"ordinary vs preferred"
 DE,Sartorius,SRT.DE,SRT3.DE,1,True,https://www.sartorius.com/en/company/sartorius-ag-investor-relations/shares,"ordinary vs preferred"
