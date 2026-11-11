@@ -19,6 +19,8 @@ Gatev, Goetzmann and Rouwenhorst (2006) after transaction costs?
 
 ## How to run (from the project root, in this order)
 ```
+conda create -p ./.venv python=3.10 llvm-openmp   # llvm-openmp: needed by xgboost on macOS
+conda activate ./.venv                            # from now on `python` is the project environment
 pip install -r requirements.txt
 python -m src.download_data          # 42 tickers (the 19 pairs and 4 indices), frozen raw files   [internet]
 python -m src.audit_data             # data-quality report
@@ -36,6 +38,11 @@ python -m src.ml_walkforward_test    # step 7: models refitted every test year
 python -m src.backtest               # again, to add the walk-forward strategies
 python -m src.robustness_stats       # step 7: bootstrap, Holm, by year, profit by pair type
 python -m src.robustness_design clusters   # step 7: cluster-count sensitivity
+python -m src.robustness_design calendar 0.3   # step 7: country calendars with 30% (then 0.7) active share
+python -m src.robustness_design calendar 0.7
+python -m src.robustness_design gatev 0.3 CH   # GGR on those data, one run per share (0.3, 0.7) and country (CH, DE, SE, US)
+python -m src.robustness_design calendar_summary   # compare 30%, 50% (main) and 70%
+python -m src.verify_environment   # checks this environment reproduces the step 5 validation results
 ```
 Long steps save partial results and can be restarted. Random seed: 42. Yahoo Finance data change over time:
 the download manifests record the snapshot date and hashes used for the reported results.

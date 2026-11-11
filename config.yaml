@@ -103,12 +103,11 @@ robustness:                              # step 7 (all [CHOICE]: statistical met
   k_grid_extended: [5, 10, 15, 20, 30, 50, 80, 120, 200]   # sensitivity of the cluster count, on a sample of windows
   k_sample_every_n_windows: 12
 
-costs:
-  bps_grid: null                # [TODO] step 6: anchor the central level on Do and Faff (2012), report a grid, never a single number
+# costs: see backtest.cost_anchor_bps and backtest.cost_grid_bps (the old [TODO] placeholder was removed)
 
 models:
   list: [logistic_regression, decision_tree, xgboost, neural_network, gaussian_process]  # [SOURCED] proposal
-  hyperparameters: null         # [TODO] step 5: each value justified before use
+  # hyperparameters: see ml.grids (searched in step 5) and results/ml_selected_hyperparameters.json (chosen)
 
 cleaning:
   alphabet_class_c_start: "2014-04-03"  # [SOURCED] CNN Money, 3 Apr 2014: class C (GOOG) began trading that day; GOOG is masked before it
@@ -124,20 +123,14 @@ cleaning:
 
 universe:
   pairs_within_country_only: true        # [CHOICE] approved: same currency, trading hours and calendar as the dual-class pairs
-  # index_per_country below is SUPERSEDED (pending approval) by `screen`: no manual file downloads, all equities of the main exchange
-  screen:                                # [CHOICE, pending approval] Yahoo screener, current listings of each country's main exchange
+  screen:                                # [CHOICE, approved] Yahoo screener, current listings of each country's main exchange (replaced an earlier index-constituent design)
     CH: {region: ch, exchanges: [EBS]}   # SIX Swiss Exchange
     DE: {region: de, exchanges: [GER]}   # Xetra
     SE: {region: se, exchanges: [STO]}   # Nasdaq Stockholm
     US: {region: us, exchanges: [NMS, NYQ]}   # Nasdaq and NYSE
   size_filter: {drop_bottom_fraction: 0.10, by: market_cap_within_country, missing_market_cap: exclude}   # [CHOICE, approved] Do and Faff (2012) exclude the bottom size decile; tickers without market cap excluded
   foreign_listings_on_exchange: kept   # [CHOICE, approved] universe is per exchange, so foreign companies cross-listed (e.g. on Xetra) are included: declared limitation
-  index_per_country:                     # [CHOICE] broad index per country; each must contain that country's dual-class pairs, checked at build time
-    CH: "SPI"                            # file: iShares Core SPI ETF (CH) holdings, to confirm
-    DE: "DAX + MDAX"                     # files: iShares Core DAX and iShares MDAX holdings, SDAX added only if pairs are missing
-    SE: "OMX Stockholm Benchmark"        # file: Nasdaq index document (Aug 2026), same rule already used for the Swedish pairs
-    US: "Russell 3000"                   # file: iShares Russell 3000 ETF holdings, to confirm it contains all 6 US pairs
-  universe_dir: data/universe            # downloaded constituent files, git-ignored copy not needed: small, keep for traceability
+  universe_dir: data/universe            # screener lists, size-filtered list and universe prices (large price files are git-ignored)
   liquidity_filter:                      # [CHOICE] approved; Gatev et al. (2006) data-completeness rule, Fil (2020) liquidity decile
     complete_data_in_formation_window: true
     drop_bottom_decile_by: median_dollar_volume_in_formation_window
@@ -150,5 +143,5 @@ universe:
     max_up: 1.0
     max_down: -0.5
     applies_to: formation_window         # primary (point in time); the strict variant also drops pairs breaching in the trading window (look-ahead, reported separately)
-  constituents_source: "current constituents (index provider or index-fund holdings files)"
+  constituents_source: "current listings from the Yahoo screener (see screen)"
   survivorship_bias: "declared limitation: delisted and ex-constituent stocks are missing; author preferred not to use Bloomberg/Datastream/WRDS. Optional extension: one country with historical constituents to measure the effect"

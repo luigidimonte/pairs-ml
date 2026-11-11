@@ -1,6 +1,6 @@
 # Code guide
 
-This guide explains what each part of the code does, why it was designed that way, and which numbers are sourced from the literature and which are our own choices. Every parameter lives in `config.yaml` and is tagged `[SOURCED]` or `[CHOICE]`. Steps 5-7 (labels, models, costs, robustness) will be added as they are built.
+This guide explains what each part of the code does, why it was designed that way, and which numbers are sourced from the literature and which are our own choices. Every parameter lives in `config.yaml` and is tagged `[SOURCED]` or `[CHOICE]`.
 
 ## The question
 
@@ -19,6 +19,19 @@ python -m src.download_universe    # size filter and prices of the whole univers
 python -m src.build_universe       # country calendars and clean returns for the universe
 python -m src.gatev                # step 3: GGR distance benchmark
 python -m src.pca_kmeans           # step 4: PCA + k-means selection and recovery of the 19 pairs
+python -m src.ml_dataset           # step 5: observations, labels, features
+python -m src.ml_models            # step 5: models and walk-forward validation (development only)
+python -m src.ml_predict_test      # step 6: final models predict the test period (used once)
+python -m src.backtest             # step 6: all strategies, net of costs
+python -m src.ml_walkforward_test  # step 7: models refitted every test year
+python -m src.backtest             # again, to add the walk-forward strategies
+python -m src.robustness_stats     # step 7: bootstrap, Holm, by year, profit by pair type
+python -m src.robustness_design clusters   # step 7: cluster-count sensitivity
+python -m src.robustness_design calendar 0.3   # step 7: country calendars with 30% (then 0.7) active share
+python -m src.robustness_design calendar 0.7
+python -m src.robustness_design gatev 0.3 CH   # GGR on those data, one run per share (0.3, 0.7) and country (CH, DE, SE, US)
+python -m src.robustness_design calendar_summary   # compare 30%, 50% (main) and 70%
+python -m src.verify_environment   # checks this environment reproduces the step 5 validation results
 ```
 
 ## Module by module
@@ -89,13 +102,23 @@ python -m src.pca_kmeans           # step 4: PCA + k-means selection and recover
 
 - **`robustness_stats.py`** reads the saved backtests (no new simulation): stationary bootstrap (Politis and Romano, 1994; mean block 20 days, 5,000 draws) for confidence intervals of the net Sharpe ratio and of its difference from GGR; Holm correction (Holm, 1979) over all strategies with test trades, using Newey-West p-values; Sharpe by calendar year; profit by type of pair (verified dual-class, probable dual-class, other).
 - **`ml_walkforward_test.py`** refits the models each test year using only past data (28-day embargo), with the hyperparameters of step 5, and `backtest.py` evaluates them as `mlwf_*` strategies. Conclusion unchanged.
-- **`robustness_design.py`** checks two design choices without touching the main results: the calendar threshold (30%, 50%, 70% give identical data) and the cluster count (extended grid up to 200 on a sample of windows; recovery changes little).
+- **`robustness_design.py`** checks two design choices without touching the main results: the calendar threshold (30%, 50%, 70% give identical clean data, and the full GGR backtest at 30% and 70% reproduces the main daily series to 1e-16: Sharpe 1.04 development, 0.99 test, gross, in `results/robustness_calendar.csv`) and the cluster count (extended grid up to 200 on a sample of windows; recovery changes little).
 - **Exploratory strategy `pca_dualclass`:** PCA + k-means pairs restricted to verified or probable dual-class pairs. It was defined after the profit decomposition of the test period, so it is labelled exploratory; the development-period result (Sharpe 0.94 net, t 4.4) did not inform it and supports it. The Holm correction counts it in the family of 81 strategies.
 - **Freeze note:** after the test predictions were made, `config.yaml` and `src/backtest.py` were extended with step 7 additions; all other frozen files are unchanged (hashes in `results/test_freeze_manifest.json`).
+
+## Environment and reproducibility check (`verify_environment.py`)
+
+- **What happened.** Steps 5-7 ran on a Linux machine (Python 3.10) whose package versions were not recorded. On the author's Mac xgboost was not installed at all, so the original environment could not be listed with `pip freeze`.
+- **What was done.** A new environment `.venv` (Python 3.10, conda, plus `llvm-openmp`, which xgboost needs on macOS) with the packages imported by `src/`, pinned in `requirements.txt`.
+- **How it is checked.** `python -m src.verify_environment` re-computes, on the development period only, the out-of-fold metrics of the selected hyperparameters of every model and horizon (15 configurations x 7 validation years) with the frozen functions of `ml_models.py`, and compares them with the saved `results/ml_cv_results.csv`. Result (`results/environment_check.csv`): largest log-loss difference 1.6e-10 (xgboost; 0 or 1e-16 for the other models), same number of trades taken in all 105 cases. The new environment reproduces the step 5 results; nothing was re-tuned and the test period was not loaded.
+- *Why not just re-run everything?* The check targets the step most sensitive to library versions (model fitting); the other steps are deterministic pandas/numpy arithmetic.
+
+## Change log after the test freeze
+- Task A (housekeeping): universe count in the report corrected to 4,736 (4,946 downloaded minus 210 removed by name; sum of `results/universe_summary.csv`); run order completed in README and this guide; superseded config entries removed (`costs.bps_grid`, `models.hyperparameters`, `universe.index_per_country`) and `universe.screen` marked as approved; new `src/verify_environment.py`; GGR backtest at 30% and 70% calendars run. No result of the main analysis changed.
 
 ## Before submission (open items)
 1. Verify the cost figures on the primary source (Do and Faff, 2012) or state clearly that they come from Rad, Low and Faff (2016).
 2. Verify SSAB-B on 29 July 2025 against an independent source; add company-document links for the Swiss share ratios (Lindt, Swatch, Schindler) in `data/dual_class_pairs.csv`.
 3. Optionally verify the 54 probable dual-class pairs (`results/probable_dual_class_candidates.csv`) and add them to the ground truth.
-4. Pin `requirements.txt` with the versions used (`pip list --format=freeze`).
+4. ~~Pin `requirements.txt`~~ done (task A), versions checked by `src/verify_environment.py`.
 5. Optional extension: historical constituents for one country to measure survivorship bias.

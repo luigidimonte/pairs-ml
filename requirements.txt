@@ -1,13 +1,12 @@
-# Versions are pinned after the first successful run: `pip freeze` output replaces this list.
-numpy
-pandas
-scipy
-scikit-learn
-xgboost
-statsmodels
-yfinance
-pyyaml
-openpyxl
-matplotlib
-jupyter
-ipykernel
+# Python 3.10. Only the packages imported by src/, pinned to the versions of the project environment (.venv).
+# Step 5 originally ran on another machine whose versions were not recorded; `python -m src.verify_environment`
+# shows that these versions reproduce its validation results (results/environment_check.csv).
+# On macOS xgboost also needs the OpenMP runtime: `conda install -p ./.venv llvm-openmp`.
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+scikit-learn==1.7.2
+xgboost==3.2.0
+statsmodels==0.15.0
+yfinance==1.8.0
+PyYAML==6.0.3
