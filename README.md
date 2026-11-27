@@ -87,9 +87,15 @@ Long steps save partial results (git-ignored caches) and can be restarted. Rando
   4 cores, about 3.9 GB of RAM and Python 3.10, with long commands split into blocks and cached; the running time
   was not recorded and the package versions were not recorded either. `python -m src.verify_environment` shows that
   the pinned versions of `requirements.txt` reproduce the step 5 validation results (`results/environment_check.csv`).
-- The single recomputation of 11 November 2026 (after the data corrections and the second-line filter, on the frozen
-  downloads) ran on a MacBook with Apple M4, 16 GB of RAM, macOS, Python 3.10.22 (`.venv`) and took about
-  1 h 29 min (14:29-15:58).
+- The single recomputation of 11 November 2026 (after the data corrections and the second-line filter) ran on a Mac
+  with Apple M4, 16 GB of RAM, macOS, Python 3.10.22 (`.venv`), from 14:29 to 15:58 (about 1 h 29 min). No log file
+  covers this run; the modification times of the output files show what it included: the clean data rebuilt from the
+  downloads of 3 November 2026 (not downloaded again), steps 3-7 (`gatev`, `pca_kmeans`, `recovery_extended`,
+  `scan_reversals`, `ml_dataset`, `ml_predict_test`, `ml_walkforward_test`, `backtest`, `robustness_stats`,
+  `robustness_design`) and the variant runs `runs/reversals`, `runs/confirmation_dkfi` (including its Danish and
+  Finnish download) and `runs/no_second_line`. It did not include the step 5 hyperparameter search
+  (`results/ml_cv_results.csv` and `results/ml_selected_hyperparameters.json` last written on 6 November 2026)
+  or `verify_environment` (run at 10:57, before the recomputation).
 - Disk: about 3.6 GB for data, caches and variant runs on the author's machine. The full pipeline needs internet
   access to Yahoo Finance.
 - Not run in the Nuvolos workspace: the results in `results/` are the saved outputs of the runs above.
