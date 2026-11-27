@@ -1,0 +1,72 @@
+{
+  "download_utc": "2026-11-03T14:31:14+00:00",
+  "yfinance_version": "1.3.0",
+  "pandas_version": "2.3.3",
+  "start_date": "2010-01-01",
+  "end_date": "2026-10-30",
+  "n_tickers": 42,
+  "tickers": [
+    "ATCO-A.ST",
+    "ATCO-B.ST",
+    "BRK-A",
+    "BRK-B",
+    "EPI-A.ST",
+    "EPI-B.ST",
+    "FOX",
+    "FOXA",
+    "FPE.DE",
+    "FPE3.DE",
+    "GOOG",
+    "GOOGL",
+    "HEN.DE",
+    "HEN3.DE",
+    "INDU-A.ST",
+    "INDU-C.ST",
+    "INVE-A.ST",
+    "INVE-B.ST",
+    "LBTYA",
+    "LBTYK",
+    "LISN.SW",
+    "LISP.SW",
+    "NWS",
+    "NWSA",
+    "SCHN.SW",
+    "SCHP.SW",
+    "SIX2.DE",
+    "SIX3.DE",
+    "SRT.DE",
+    "SRT3.DE",
+    "SSAB-A.ST",
+    "SSAB-B.ST",
+    "UA",
+    "UAA",
+    "UHR.SW",
+    "UHRN.SW",
+    "VOW.DE",
+    "VOW3.DE",
+    "^SSMI",
+    "^GDAXI",
+    "^OMX",
+    "^GSPC"
+  ],
+  "failed_tickers": [],
+  "first_date": "2010-01-04",
+  "last_date": "2026-10-30",
+  "files": {
+    "close": {
+      "file": "close_20261103.csv",
+      "rows": 4347,
+      "sha256": "d242792fc8708635684c2234a55c2a1ceff40909339dc23206ee94f07695b033"
+    },
+    "adj_close": {
+      "file": "adj_close_20261103.csv",
+      "rows": 4347,
+      "sha256": "2d4e65b857204be985e02477e98be1be314ca3ad1e4cd46ba74757e3c99d1509"
+    },
+    "volume": {
+      "file": "volume_20261103.csv",
+      "rows": 4347,
+      "sha256": "318cd5d6ba4bf6117f4dfd648fef5beec73f33ac822cf304ba82d39a20db2396"
+    }
+  }
+}

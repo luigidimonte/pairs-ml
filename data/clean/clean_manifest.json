@@ -1,0 +1,30 @@
+{
+  "source_files": {
+    "close": "close_20261103.csv",
+    "adj_close": "adj_close_20261103.csv",
+    "volume": "volume_20261103.csv"
+  },
+  "goog_masked_days": 1069,
+  "output": {
+    "returns_adj": {
+      "rows": 4347,
+      "columns": 42,
+      "sha256": "8d59ff72aedde72acb4ca58112230b9e613fb1e25f558b1863a56b7935955724"
+    },
+    "close": {
+      "rows": 4347,
+      "columns": 42,
+      "sha256": "108c03ce1a8e47fefdc2c29ab84bd2cc783e6920c340e14417073116dae7d12e"
+    },
+    "adj_close": {
+      "rows": 4347,
+      "columns": 42,
+      "sha256": "32be485f88ffa9d6af466a9557b4e81944d676c4858b73bb09896916acbd56be"
+    },
+    "volume": {
+      "rows": 4347,
+      "columns": 38,
+      "sha256": "7e74f5f856e97f4d1bc18533332b081d566b6cd1ee0fca0c28b99227f682b0ad"
+    }
+  }
+}

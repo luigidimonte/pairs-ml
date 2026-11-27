@@ -1,0 +1,21 @@
+{
+  "min_active_share": 0.5,
+  "countries": {
+    "CH": {
+      "tickers": 227,
+      "dates": 4230
+    },
+    "DE": {
+      "tickers": 879,
+      "dates": 4277
+    },
+    "SE": {
+      "tickers": 651,
+      "dates": 4230
+    },
+    "US": {
+      "tickers": 2968,
+      "dates": 4233
+    }
+  }
+}

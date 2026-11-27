@@ -73,6 +73,22 @@
         "runs/confirmation_dkfi/results/backtest_summary.csv": "3bc26c4647dfb36f087a660324e2ef97210de48171654c93e76dd77d3b602cb0",
         "results/recovery_extended_summary.csv": "187e5377d9be3b0b35a928dc514a57264ca4378ee254617bf03fa33bbcec0176"
       }
+    },
+    {
+      "recorded_utc": "2026-11-27T09:32:18+00:00",
+      "reason": "repository housekeeping for submission, no result changed: (1) late record of src/utils.py, changed in commit 6e5a12b (task E, PAIRS_ROOT option, documented in docs/CODE_GUIDE.md) but not recorded then; (2) new src/stages.py and notebooks/ (helpers that run the unchanged modules or display saved results); (3) Yahoo values not redistributed: results/data_reversal_scan.csv, data/universe/screen_20261103.csv and data/universe/universe_size_filtered.csv untracked (kept locally, unchanged, sha256 below) and replaced in git by *_public versions without prices, market caps and volumes; (4) caches and logs untracked (results/pca_parts, *.log)",
+      "sha256_after_change": {
+        "src/utils.py": "2a813261a619eb41993aa3eb1837f3cef5da29c9ada55465a7a4f2c11ce3e48c",
+        "src/stages.py": "cdfbae738bee54bbd91721a6e5e04fa8ac9ddc92c2b0f430d42a4214408199a5",
+        "results/data_reversal_scan_public.csv": "15c661ad1d734c44d87a253b1581f6a3e9078a2c7eceb348e232166dcca5e871",
+        "data/universe/screen_20261103_public.csv": "6cabdd8956af257841c1fe6ffd13a32bcf9783c519c219cb44c4b9cd7aed5b76",
+        "data/universe/universe_size_filtered_public.csv": "3d509713d8d28580745152154fc4d8319fb3adcdd50a4146e9654e2e8dd7d8ee"
+      },
+      "sha256_untracked_unchanged": {
+        "results/data_reversal_scan.csv": "8c917a13b17987a2aa0b22aa9118f19e9e4a7601c188c02a91752f9baca81fee",
+        "data/universe/screen_20261103.csv": "bebdb9aee0e5e0218aaa6290a7c1ed110a77366b0494a00cc19732e73f227bcd",
+        "data/universe/universe_size_filtered.csv": "e6b2875f3e2eb10e1dcb253d7b7f5c6dff6b6a6f675629aefb4903f9559692b9"
+      }
     }
   ]
 }

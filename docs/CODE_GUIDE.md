@@ -118,7 +118,7 @@ python -m src.verify_environment   # checks this environment reproduces the step
 ## Scan for one-day price errors (`scan_reversals.py`, diagnostic only)
 
 - **Why.** Yahoo shows SSAB-B.ST at 42.00 on 29 July 2025 (-27%, then +37% the next day) while Investing.com shows 57.16 and the A share moved -0.9%. Such errors are not caught by the return-error rule (+100% / -50%).
-- **What it does.** Lists every day on which a stock's return is beyond +/- 20% (`cleaning.review_flag_abs_return`, already approved) and the next trading day moves the other way, with `reversal_share` = share of the first move undone by the second, in log returns (1 = exactly undone). Nothing is changed in the data. Output: `results/data_reversal_scan.csv`.
+- **What it does.** Lists every day on which a stock's return is beyond +/- 20% (`cleaning.review_flag_abs_return`, already approved) and the next trading day moves the other way, with `reversal_share` = share of the first move undone by the second, in log returns (1 = exactly undone). Nothing is changed in the data. Output: `results/data_reversal_scan.csv` (local, git-ignored, used by `variant_setup.py`); the repository holds `results/data_reversal_scan_public.csv`, the same rows without the three Yahoo price columns (`close_before`, `close_day`, `close_next`).
 - **First reading.** 10,974 candidate days; 697 with `reversal_share` between 0.8 and 1.2. They cluster on a few dates: 29 July 2025 (six Stockholm large caps, including SSAB-B, Trelleborg B and Tele2 B) and 8 September 2025 (22 Stockholm small caps, all +20-43% then back), which look like data-feed errors, and March 2020 (US), which looks like genuine crash volatility. ISN.SW on 9 April 2024 (-78%, then +398%) is another evident error. Maersk on Xetra (DP4A/DP4B, 29 March 2023) has an adjusted return of -165% (negative adjusted price); it is outside every open trade and excluded by the -50% rule in formation windows.
 
 ## Price corrections (`utils.apply_price_corrections`, config `cleaning.price_corrections`)
@@ -177,3 +177,5 @@ python -m src.verify_environment   # checks this environment reproduces the step
 3. Optionally verify the 54 probable dual-class pairs (`results/probable_dual_class_candidates.csv`) and add them to the ground truth.
 4. ~~Pin `requirements.txt`~~ done (task A), versions checked by `src/verify_environment.py`.
 5. Optional extension: historical constituents for one country to measure survivorship bias.
+6. Attribution headers and AST-identity check: add the attribution comment (`#`, not a docstring) to every `.py` file, check that each file's AST is identical to the committed version, record the change in `post_freeze_changes` of `results/test_freeze_manifest.json`.
+7. AI tools declaration: write the declaration of the tools used (README and appendix of the paper).
