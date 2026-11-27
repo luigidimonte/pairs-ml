@@ -17,7 +17,8 @@ STAGES = {
     "get_data": [["download_data"], ["screen_universe"], ["download_universe"]],
     "clean": [["audit_data"], ["clean_data"], ["build_universe"], ["scan_reversals"]],
     "model": [["gatev"], ["pca_kmeans"], ["recovery_extended"], ["ml_dataset"], ["ml_models"],
-              ["ml_predict_test"], ["backtest"], ["ml_walkforward_test"], ["backtest"], ["robustness_stats"],
+              ["ml_predict_test"], ["backtest"], ["ml_walkforward_test"], ["backtest"], ["export_daily_series"],
+              ["robustness_stats"],
               ["robustness_design", "clusters"], ["robustness_design", "calendar", "0.3"],
               ["robustness_design", "calendar", "0.7"]]
              + [["robustness_design", "gatev", s, c] for s in ("0.3", "0.7") for c in ("CH", "DE", "SE", "US")]

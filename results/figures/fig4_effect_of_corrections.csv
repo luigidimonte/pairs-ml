@@ -1,0 +1,12 @@
+strategy,variant,net_sharpe_58bps,trades
+ggr_uncapped,before,0.0032021120315972,10522
+ggr_uncapped,no_filter,-0.1215521429343974,10587
+ggr_uncapped,after,-0.3100858331701362,10462
+pca_uncapped,before,0.2214306565484716,9780
+pca_uncapped,no_filter,0.1267639805940024,9834
+pca_uncapped,after,0.0864359053332478,9743
+ml_xgboost_20_p50,before,-0.6505459040173327,22237
+ml_xgboost_20_p50,after,-1.1426519208631762,21997
+pca_dualclass,before,0.8646222731730896,4210
+pca_dualclass,no_filter,0.8796635715482838,4272
+pca_dualclass,after,0.744425592050186,3997

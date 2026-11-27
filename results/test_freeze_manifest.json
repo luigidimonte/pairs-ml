@@ -89,6 +89,16 @@
         "data/universe/screen_20261103.csv": "bebdb9aee0e5e0218aaa6290a7c1ed110a77366b0494a00cc19732e73f227bcd",
         "data/universe/universe_size_filtered.csv": "e6b2875f3e2eb10e1dcb253d7b7f5c6dff6b6a6f675629aefb4903f9559692b9"
       }
+    },
+    {
+      "recorded_utc": "2026-11-27T09:44:48+00:00",
+      "reason": "phase 2, figures and tables, no result changed: new src/export_daily_series.py (exports the pooled daily series of the four headline strategies from the backtest cache with the unchanged functions of src/backtest.py; checks Sharpe, mean, t and days against results/backtest_summary.csv to 1e-12), new src/figures.py (reads results/ and runs/ only; writes results/figures/ and results/tables/ in CSV, Markdown and LaTeX), src/stages.py: export step added to the stage 3 list",
+      "sha256_after_change": {
+        "src/stages.py": "50b99fc8eb8cb860cf206c3f376dd1c35fad3f6e7f3c165863f4570e18419aa9",
+        "src/export_daily_series.py": "1419d0d536b2497b8237b26c69a6c8a9fff41332e0c66f3fb8445f0f00f7b016",
+        "src/figures.py": "68d22844ef60edee4e05bcc98378c132dd7d2025ae2949c953633208644ee327",
+        "results/backtest_daily_test.csv": "76f1d577c7fd2c20ed7d54b229bf9133ce9764e6529e95da22d946fb86a7a734"
+      }
     }
   ]
 }

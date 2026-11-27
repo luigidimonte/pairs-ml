@@ -27,8 +27,8 @@ Where to look:
 |---|---|---|
 | 1. Get data | `notebooks/01_get_data.ipynb` | `download_data`, `screen_universe`, `download_universe` |
 | 2. Prepare | `notebooks/02_clean.ipynb` | `audit_data`, `clean_data`, `build_universe`, `scan_reversals` |
-| 3. Analyse | `notebooks/03_model.ipynb` | `gatev`, `pca_kmeans`, `recovery_extended`, `ml_dataset`, `ml_models`, `ml_predict_test`, `backtest`, `ml_walkforward_test`, `robustness_stats`, `robustness_design`, `verify_environment` |
-| 4. Figures and tables | `notebooks/04_figures.ipynb` | (figure module to be added) |
+| 3. Analyse | `notebooks/03_model.ipynb` | `gatev`, `pca_kmeans`, `recovery_extended`, `ml_dataset`, `ml_models`, `ml_predict_test`, `backtest`, `ml_walkforward_test`, `export_daily_series`, `robustness_stats`, `robustness_design`, `verify_environment` |
+| 4. Figures and tables | `notebooks/04_figures.ipynb` | `figures` (reads only `results/` and `runs/`; writes `results/figures/` and `results/tables/`) |
 
 Shared code: `src/utils.py` (paths, config, seed, price corrections), `src/stages.py` (helpers of the notebooks).
 Variant runs of the unchanged pipeline in their own folders: `src/variant_setup.py`, `src/confirmation_setup.py`
@@ -71,6 +71,7 @@ python -m src.ml_predict_test        # step 6: final models predict the test per
 python -m src.backtest               # step 6: all strategies, net of costs
 python -m src.ml_walkforward_test    # step 7: models refitted every test year
 python -m src.backtest               # again, to add the walk-forward strategies
+python -m src.export_daily_series    # daily pooled series of the headline strategies, from the backtest cache
 python -m src.robustness_stats       # step 7: bootstrap, Holm, by year, profit by pair type
 python -m src.robustness_design clusters   # step 7: cluster-count sensitivity
 python -m src.robustness_design calendar 0.3   # step 7: country calendars with 30% (then 0.7) active share
@@ -78,6 +79,7 @@ python -m src.robustness_design calendar 0.7
 python -m src.robustness_design gatev 0.3 CH   # GGR on those data, one run per share (0.3, 0.7) and country (CH, DE, SE, US)
 python -m src.robustness_design calendar_summary   # compare 30%, 50% (main) and 70%
 python -m src.verify_environment   # checks this environment reproduces the step 5 validation results
+python -m src.figures              # stage 4: figures and tables of the paper, from results/ only
 ```
 Long steps save partial results (git-ignored caches) and can be restarted. Random seed: 42 (`config.yaml`).
 

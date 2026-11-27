@@ -1,0 +1,22 @@
+% requires \usepackage{booktabs}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Horizon (days) & Hyperparameters & Log loss & AUC \\
+\midrule
+gaussian\_process & 5 & \{"kernel": "1.0 * RBF(1.0)"\} & 0.6931 & 0.5000 \\
+gaussian\_process & 10 & \{"kernel": "1.0 * RBF(1.0)"\} & 0.6931 & 0.5000 \\
+gaussian\_process & 20 & \{"kernel": "1.0 * RBF(1.0)"\} & 0.6931 & 0.5000 \\
+logistic & 5 & \{"C": 0.01\} & 0.6923 & 0.5221 \\
+logistic & 10 & \{"C": 0.01\} & 0.6916 & 0.5267 \\
+logistic & 20 & \{"C": 0.01\} & 0.6906 & 0.5314 \\
+neural\_net & 5 & \{"hidden\_layers": [16], "alpha": 0.01, "max\_iter": 200\} & 0.6933 & 0.5208 \\
+neural\_net & 10 & \{"hidden\_layers": [16], "alpha": 0.01, "max\_iter": 200\} & 0.6935 & 0.5258 \\
+neural\_net & 20 & \{"hidden\_layers": [16], "alpha": 0.01, "max\_iter": 200\} & 0.6946 & 0.5280 \\
+tree & 5 & \{"max\_depth": 3, "min\_samples\_leaf": 100\} & 0.6918 & 0.5169 \\
+tree & 10 & \{"max\_depth": 3, "min\_samples\_leaf": 100\} & 0.6922 & 0.5178 \\
+tree & 20 & \{"max\_depth": 3, "min\_samples\_leaf": 100\} & 0.6899 & 0.5246 \\
+xgboost & 5 & \{"max\_depth": 2, "learning\_rate": 0.05, "n\_estimators": 200\} & 0.6909 & 0.5256 \\
+xgboost & 10 & \{"max\_depth": 2, "learning\_rate": 0.05, "n\_estimators": 200\} & 0.6899 & 0.5326 \\
+xgboost & 20 & \{"max\_depth": 2, "learning\_rate": 0.05, "n\_estimators": 200\} & 0.6885 & 0.5384 \\
+\bottomrule
+\end{tabular}

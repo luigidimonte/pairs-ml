@@ -1,0 +1,16 @@
+Model,Horizon (days),Hyperparameters,Log loss,AUC
+gaussian_process,5,"{""kernel"": ""1.0 * RBF(1.0)""}",0.6931471806413204,0.5
+gaussian_process,10,"{""kernel"": ""1.0 * RBF(1.0)""}",0.6931471807179124,0.5
+gaussian_process,20,"{""kernel"": ""1.0 * RBF(1.0)""}",0.6931471808127403,0.5
+logistic,5,"{""C"": 0.01}",0.692294746356488,0.5220586928756138
+logistic,10,"{""C"": 0.01}",0.6915886391510212,0.5267247916547957
+logistic,20,"{""C"": 0.01}",0.6905914344448506,0.5314111417133788
+neural_net,5,"{""hidden_layers"": [16], ""alpha"": 0.01, ""max_iter"": 200}",0.6932775638415963,0.5208406262197705
+neural_net,10,"{""hidden_layers"": [16], ""alpha"": 0.01, ""max_iter"": 200}",0.6935273675792858,0.5258472078132586
+neural_net,20,"{""hidden_layers"": [16], ""alpha"": 0.01, ""max_iter"": 200}",0.6945540068028785,0.5280418302345445
+tree,5,"{""max_depth"": 3, ""min_samples_leaf"": 100}",0.691846562697955,0.5169037910640274
+tree,10,"{""max_depth"": 3, ""min_samples_leaf"": 100}",0.692193265821597,0.5177835708959608
+tree,20,"{""max_depth"": 3, ""min_samples_leaf"": 100}",0.6898580318245758,0.5246278916246602
+xgboost,5,"{""max_depth"": 2, ""learning_rate"": 0.05, ""n_estimators"": 200}",0.6908964820275888,0.5256425851410739
+xgboost,10,"{""max_depth"": 2, ""learning_rate"": 0.05, ""n_estimators"": 200}",0.689949556073587,0.5325825006262392
+xgboost,20,"{""max_depth"": 2, ""learning_rate"": 0.05, ""n_estimators"": 200}",0.688470266555053,0.5383543496144358
