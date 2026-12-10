@@ -110,6 +110,22 @@ PCA + k-means pairs	1.11	0.09	59 bps
 PCA + k-means + ML filter (pre-specified: XGBoost, 20 days, 50%)	1.29	-1.14	30 bps
 Same-company pairs only (exploratory, not pre-specified)	1.75	0.74	100 bps
 
+- ### Sensitivity to non-positive adjusted prices
+
+An additional robustness check masks non-positive adjusted prices and excludes returns spanning invalid-price intervals.
+
+Using a separate working copy with the original data and frozen hyperparameters, run:
+
+```bash
+python -m src.build_universe_sensitivity
+python main.py --stage model --allow-recompute
+```
+
+Existing computational caches and intermediate predictions must be removed from the working copy before recomputation.
+
+The archived sensitivity results are available in `results/sensitivity_nonpositive_prices.csv`. The main economic conclusions remain unchanged.
+
+
 
 The exploratory strategy was not confirmed on Denmark and Finland (pre-registered test: net Sharpe 0.07, t 0.21).
 Negative and exploratory results are reported as such; see docs/REPORT.md.
