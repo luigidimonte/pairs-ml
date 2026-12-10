@@ -48,3 +48,16 @@ __pycache__/
 .vscode/
 .idea/
 .DS_Store
+# Temporary results and caches
+results/_pre_fix/
+results/*_cache/
+# Backups and temporary files
+data/_pre_fix/
+results/_pre_fix/
+results/*_cache/
+
+# Development environment
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
