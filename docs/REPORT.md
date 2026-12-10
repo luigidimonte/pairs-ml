@@ -58,6 +58,12 @@ Bootstrap 95% intervals (stationary, 20-day blocks) for the net Sharpe: GGR [-0.
 - Test discipline: the test period was not used for any choice of method or parameter. `results/test_freeze_manifest.json` keeps the hashes frozen before the first test prediction and lists every later change with its reason (step 7 additions, data corrections, second-line filter, extended truth, confirmation). The ML hyperparameters were not re-tuned after the corrections.
 - Walk-forward refitting of the ML models during the test period does not change the conclusion.
 
+### Non-positive adjusted prices
+
+An additional data-quality check identified 3,114 non-positive adjusted price observations across three securities. These observations were masked, and returns spanning the affected intervals were excluded. The models and trading strategies were recomputed using the original selected hyperparameters.
+
+The resulting headline Sharpe ratios and break-even transaction costs remained substantially unchanged, indicating that the main economic conclusions are robust to this additional cleaning procedure. This check was conducted after the original analysis.
+
 ## 4. Limitations
 1. Survivorship bias: the universe is today's listings, so delisted stocks are missing. This probably flatters all strategies; its size is unknown.
 2. Costs come from a secondary description of Do and Faff (2012) (Rad, Low and Faff, 2016, checked verbatim); the primary article was not accessed. They are US estimates applied to the European countries, where costs may differ, which is why break-even costs are reported. Short-selling fees and borrow availability (relevant for small Swedish shares) are not modelled.
