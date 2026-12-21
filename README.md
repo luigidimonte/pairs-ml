@@ -189,8 +189,35 @@ How long it takes and what it was run on
 
 ### Archived results
 
-The notebooks with default settings execute in a few seconds,
-as they only read archived results and verify available manifests.
+### Archived results
+
+Running `python main.py` regenerates all six figures and
+six tables from the archived results in approximately
+13 seconds on the author's machine.
+
+### Reproducibility verification
+
+On 21 December 2026, the repository was cloned into a
+new directory and tested using a newly created Conda
+environment on macOS with Python 3.10.
+
+The following checks were successfully completed:
+
+- Installation using the documented requirements.
+- Dependency consistency verification using `pip check`.
+- Execution of `python main.py` in archived-results mode.
+- Regeneration of all six figures and six tables.
+- Verification that all regenerated CSV files were
+  identical to their committed counterparts.
+- Execution of all four notebooks from fresh kernels
+  using their default settings.
+
+The archived-results mode requires no market data
+downloads or internet access after installation.
+
+This verification covers the regeneration of archived
+results. Full model re-estimation and execution in the
+Nuvolos workspace remain unverified.
 
 ### Original computational environment
 
