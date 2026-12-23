@@ -55,7 +55,7 @@ analyses and exploratory strategies are documented separately.
 | `main.py` | Main execution interface |
 | `requirements.txt` | Python dependencies |
 | `LICENSE` | Source code licence |
-
+| `paper_source/` | Script and formatted LaTeX tables for the research paper |
 ## Computational pipeline
 
 | Stage | Notebook | Purpose |
@@ -135,6 +135,31 @@ python main.py --help
 - `--check` verifies the original acquisition manifests against
   local files. Missing licensed inputs are expected in a public clone.
 - `--help` displays the available execution options.
+
+### Reproducing the paper's tables
+
+The compact LaTeX tables used in the research paper
+can be regenerated from the archived CSV results by running:
+
+```bash
+python paper_source/report_tables.py --inputs results/tables
+```
+
+The formatted tables are saved in `paper_source/tables/`.
+
+| Paper table | Generated file |
+|---|---|
+| Table 1 – Pair recovery | `table2.tex` |
+| Table 2 – Predictive performance | `table3.tex` |
+| Table 3 – Trading performance | `table1.tex` |
+| Table 4 – Bootstrap confidence intervals | `table4.tex` |
+
+The script applies formatting, rounding and column
+reorganization while preserving the underlying estimates.
+
+The remaining two generated tables provide supplementary
+results on data corrections and external confirmation.
+
 ## Recompute the analysis (optional)
 
 Use a separate working copy because computational stages
