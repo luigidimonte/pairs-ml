@@ -118,7 +118,7 @@ def fig2_sharpe_vs_cost(cost_anchor):
     fig.subplots_adjust(bottom=0.27)
     fig.text(0.01, 0.01,
              "Note: the break-even cost is a simple mean over trades, while the Sharpe ratio is computed on the daily "
-             "portfolio return, in which\neach trade weighs by its share of capital (1/20 of a portfolio, averaged over "
+             "portfolio return, in which\neach trade weighs by its share of capital (equal weights over selected pairs, averaged over "
              "the overlapping monthly portfolios and equally\nover countries). The two weightings differ, so the net "
              f"Sharpe ratio is zero at a slightly different cost (GGR: break-even {be_ggr:.0f} bps,\n"
              f"net Sharpe zero at about {zero['ggr_uncapped']:.0f} bps).",
@@ -220,7 +220,7 @@ def fig6_cumulative(cost_anchor):
     ax.set_ylabel("Cumulative net return (%, sum of daily returns)")
     ax.legend(loc="lower left", frameon=False)
     title(fig, "Net of costs, only the exploratory same-company strategy accumulates a clear gain",
-          f"Test period 2020-01-02 to 2026-10-30, four countries pooled with equal weights, {cost_anchor} bps per trade")
+          f"Test period 2020-01-02 to 2026-09-30, four countries pooled with equal weights, {cost_anchor} bps per trade")
     save(fig, "fig6_cumulative_net_return", pd.concat(out, ignore_index=True))
 
 
