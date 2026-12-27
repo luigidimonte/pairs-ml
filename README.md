@@ -5,7 +5,7 @@
 **Semester:** Autumn 2026
 
 - **Research paper:** [paper.pdf](paper.pdf)
-- **Video presentation:** Link to be added
+- **Video presentation:** [Watch the presentation](https://drive.google.com/file/d/1hlfgxk_MaK0PQObVsD7n8qSWsg-I3XKl/view?usp=sharing)
 
 ## Research question
 
