@@ -240,9 +240,11 @@ The following checks were successfully completed:
 The archived-results mode requires no market data
 downloads or internet access after installation.
 
-This verification covers the regeneration of archived
-results. Full model re-estimation and execution in the
-Nuvolos workspace remain unverified.
+The main analysis was also recomputed in a clean clone
+using the original data snapshot and frozen hyperparameters.
+All eight numerical output files checked matched their
+committed counterparts.
+Execution on Nuvolos remains unverified.
 
 ### Original computational environment
 
